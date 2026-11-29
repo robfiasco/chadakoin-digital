@@ -177,7 +177,7 @@ To add a blog section:
 
 ### Environment Variables
 
-File: `.env.local` (create from `.env.example`)
+File: `.env.local`
 
 Add sensitive data:
 - API keys

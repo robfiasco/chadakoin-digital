@@ -84,13 +84,11 @@ Removed "Why Local" from main nav (still on page, just not in top nav to reduce 
 
 When ready to deploy these changes:
 
+Push to `main`, then on the server:
+
 ```bash
-cd "/Users/robfiasco/Desktop/Apps I'm Building/Chadakoin Digital/chadakoin-digital"
-npm run build
-rsync -avz .next/standalone/ root@172.245.214.227:/var/www/chadakoin-digital/
-rsync -avz .next/static root@172.245.214.227:/var/www/chadakoin-digital/.next/
-rsync -avz public root@172.245.214.227:/var/www/chadakoin-digital/
-ssh root@172.245.214.227 "pm2 restart chadakoin-digital"
+cd /var/www/chadakoin-digital
+git pull origin main && npm install && npm run build && pm2 restart chadakoin-digital
 ```
 
 ## Files Changed

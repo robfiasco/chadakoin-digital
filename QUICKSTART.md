@@ -94,7 +94,6 @@ chadakoin-digital/
 ├── README.md            # Full documentation
 ├── DEPLOYMENT.md        # VPS deployment guide
 ├── NOTES.md            # Customization guide
-└── deploy.sh           # Quick deployment script
 ```
 
 ## Need Help?

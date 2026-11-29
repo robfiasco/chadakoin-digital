@@ -4,7 +4,7 @@ import './globals.css';
 import { BOOKING_URL } from '@/lib/contact';
 import { SITE_URL } from '@/lib/services';
 
-// Self-hosted at build time, so the page no longer waits on a render-blocking Google Fonts stylesheet.
+// Self-hosted at build time so the page doesn't wait on a render-blocking Google Fonts stylesheet.
 const outfit = Outfit({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-outfit' });
 
 const title = 'Chadakoin Digital | Custom software for Jamestown businesses';

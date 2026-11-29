@@ -1,17 +1,12 @@
-// Contact config. Fill these in, then rebuild.
-//
 // Email and phone are stored as pieces and only joined in the browser after a click,
-// so neither ever appears as plain text or in a mailto:/sms: href in the served HTML.
+// so neither appears as plain text or in a mailto:/sms: href in the served HTML.
 
-// CONTACT_EMAIL: [name, domain]
+// [name, domain]
 export const CONTACT_EMAIL: [string, string] = ['rob', 'robfiasco.dev'];
 
-// CONTACT_PHONE: US number as [area code, prefix, line], e.g. ['716', '555', '0123'].
-// Leave empty strings to hide the "Text me" button.
+// [area code, prefix, line]; empty strings hide the "Text me" button.
 export const CONTACT_PHONE: [string, string, string] = ['281', '785', '7760'];
 
-// BOOKING_URL: Google Calendar appointment schedule link (adds a Google Meet link automatically).
-// While empty, booking buttons fall back to the contact section.
 export const BOOKING_URL = 'https://calendar.app.google/zsP3jzmzEnzajzpd9';
 
 export const BOOKING_LABEL = 'Book a free 30-min chat';

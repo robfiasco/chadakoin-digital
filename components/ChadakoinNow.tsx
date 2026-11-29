@@ -21,7 +21,6 @@ export default function ChadakoinNow() {
             </p>
           </div>
 
-          {/* Swipe row on phones, centered row of five from md up */}
           <div className="flex md:grid md:grid-cols-5 gap-4 md:gap-5 my-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 -mx-2 px-2">
             {screens.map((screen) => (
               // eslint-disable-next-line @next/next/no-img-element

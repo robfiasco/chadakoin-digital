@@ -14,7 +14,7 @@ function RevealButton({ label, onReveal }: { label: string; onReveal: () => Reve
 
   return (
     <div className="flex justify-center">
-      {/* Polite live region so screen readers announce the value that replaces the button */}
+      {/* Wrapper exists so screen readers announce the value that replaces the button */}
       <div aria-live="polite">
         {revealed ? (
           <a href={revealed.href} className={`${secondaryButton} text-accent-teal break-all`}>
