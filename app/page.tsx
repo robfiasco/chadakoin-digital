@@ -28,7 +28,7 @@ export default function Home() {
         <HowIWork />
         <FlexiblePayment />
         <About />
-        <Contact />
+        <Contact hasPhone={Boolean(process.env.CONTACT_PHONE)} />
       </main>
       <Footer />
     </>

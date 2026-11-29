@@ -1,11 +1,9 @@
-// Email and phone are stored as pieces and only joined in the browser after a click,
-// so neither appears as plain text or in a mailto:/sms: href in the served HTML.
+// Stored as pieces and only joined in the browser after a click, so the address never
+// appears as plain text or in a mailto: href in the served HTML. The phone number lives in
+// CONTACT_PHONE on the server and is fetched from /api/phone on click.
 
 // [name, domain]
 export const CONTACT_EMAIL: [string, string] = ['rob', 'robfiasco.dev'];
-
-// [area code, prefix, line]; empty strings hide the "Text me" button.
-export const CONTACT_PHONE: [string, string, string] = ['281', '785', '7760'];
 
 export const BOOKING_URL = 'https://calendar.app.google/zsP3jzmzEnzajzpd9';
 
@@ -15,13 +13,6 @@ export const BOOKING_NOTE = 'Talk on Google Meet, or grab a coffee in Jamestown.
 export const bookingHref = BOOKING_URL || '#contact';
 export const bookingIsExternal = BOOKING_URL.startsWith('http');
 
-export const hasPhone = CONTACT_PHONE.every((part) => part.length > 0);
-
 export function assembleEmail() {
   return CONTACT_EMAIL.join('@');
-}
-
-export function assemblePhone() {
-  const [area, prefix, line] = CONTACT_PHONE;
-  return { display: `(${area}) ${prefix}-${line}`, href: `+1${area}${prefix}${line}` };
 }

@@ -2,15 +2,24 @@
 
 import { useState } from 'react';
 import BookingButton from '@/components/BookingButton';
-import { BOOKING_NOTE, assembleEmail, assemblePhone, hasPhone } from '@/lib/contact';
+import { BOOKING_NOTE, assembleEmail } from '@/lib/contact';
 
 type Revealed = { label: string; href: string } | null;
 
 const secondaryButton =
   'inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-full border border-white/20 text-studio-text font-semibold hover:border-accent-teal/70 transition-colors';
 
-function RevealButton({ label, onReveal }: { label: string; onReveal: () => Revealed }) {
+function RevealButton({ label, onReveal }: { label: string; onReveal: () => Revealed | Promise<Revealed> }) {
   const [revealed, setRevealed] = useState<Revealed>(null);
+  const [failed, setFailed] = useState(false);
+
+  async function reveal() {
+    try {
+      setRevealed(await onReveal());
+    } catch {
+      setFailed(true);
+    }
+  }
 
   return (
     <div className="flex justify-center">
@@ -21,8 +30,8 @@ function RevealButton({ label, onReveal }: { label: string; onReveal: () => Reve
             {revealed.label}
           </a>
         ) : (
-          <button type="button" onClick={() => setRevealed(onReveal())} className={secondaryButton}>
-            {label}
+          <button type="button" onClick={reveal} className={secondaryButton}>
+            {failed ? 'Try again' : label}
           </button>
         )}
       </div>
@@ -30,7 +39,7 @@ function RevealButton({ label, onReveal }: { label: string; onReveal: () => Reve
   );
 }
 
-export default function Contact() {
+export default function Contact({ hasPhone }: { hasPhone: boolean }) {
   return (
     <section id="contact" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
@@ -57,8 +66,10 @@ export default function Contact() {
             {hasPhone && (
               <RevealButton
                 label="Text me"
-                onReveal={() => {
-                  const phone = assemblePhone();
+                onReveal={async () => {
+                  const res = await fetch('/api/phone', { cache: 'no-store' });
+                  if (!res.ok) throw new Error('Phone unavailable');
+                  const phone: { display: string; href: string } = await res.json();
                   return { label: phone.display, href: `sms:${phone.href}` };
                 }}
               />
