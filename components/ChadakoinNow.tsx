@@ -8,10 +8,16 @@ export default function ChadakoinNow() {
           <div className="max-w-3xl">
             <p className="text-accent-teal font-mono text-sm uppercase tracking-[0.22em] mb-4">Featured project</p>
             <h2 className="section-title mb-6">Chadakoin Now</h2>
+            <p className="section-copy mb-4">
+              Designed, built and maintain Jamestown’s all-in-one local information hub for recycling,
+              parking, events, news, weather and live community radio, shipped on iOS and the web from a
+              single Expo/React Native codebase.
+            </p>
             <p className="section-copy">
-              A live Jamestown information hub on iOS and the web: city services, recycling, parking,
-              weather, local news and events in one place, updated daily. It pulls from several local
-              sources and runs on its own.
+              Under the hood: a Vercel backend that aggregates and caches city, utility, news and event
+              feeds (mostly RSS, ICS and scraped pages with no APIs), iOS home screen widgets, local
+              recycling and parking reminders, Apple WeatherKit, and a live radio player with lock-screen
+              and car controls. Cached fallbacks keep alerts visible when a source goes down.
             </p>
           </div>
 
@@ -51,9 +57,6 @@ export default function ChadakoinNow() {
               Download on the App Store
             </a>
           </div>
-          <p className="text-sm text-studio-muted mt-6">
-            Built and maintained by me, which is the kind of work I&apos;d do for you.
-          </p>
         </div>
       </div>
     </section>

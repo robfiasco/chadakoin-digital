@@ -5,8 +5,9 @@ export default function Portfolio() {
     {
       title: 'Jamestown Tarp Skunks Fan Guide',
       badge: null,
-      description:
+      description: [
         'An independent fan guide for the Tarp Skunks: schedule, archive, promotions and team history. The team linked to it from their site and used the ticket stubs I designed on their game broadcast.',
+      ],
       image: {
         src: '/tarp-skunks-preview.webp',
         alt: 'Jamestown Tarp Skunks Fan Guide schedule page',
@@ -19,7 +20,10 @@ export default function Portfolio() {
     {
       title: 'CDIR',
       badge: null,
-      description: 'An internet radio station that archives Jamestown music and streams Live On Tape Delay episodes.',
+      description: [
+        'Built and operate a 24/7 internet radio station that archives Jamestown-area music and keeps the latest Live On Tape Delay episodes in rotation.',
+        'Under the hood: an Icecast stream in two bitrates with automatic fallback, live now-playing and up-next data from a public JSON feed, a live listener count, lock-screen and car controls, and an embeddable player already running on liveontapedelay.com.',
+      ],
       image: { src: '/cdir-preview.webp', alt: 'CDIR radio player', width: 800, height: 477 },
       link: 'https://radio.chadakoindigital.com/cdir.html',
       linkLabel: 'Open Project',
@@ -27,8 +31,10 @@ export default function Portfolio() {
     {
       title: 'Live On Tape Delay',
       badge: null,
-      description:
-        'The new home for the longest-running podcast in Jamestown: the full 600+ episode archive, a live CDIR player, LOTDTV with a live channel guide, Discord sign-in, and a new version of LOTDQQ, the trivia game that builds questions from each episode.',
+      description: [
+        "Designed and shipped the full site for Jamestown's longest-running podcast, with all 600+ episodes in one place.",
+        'Under the hood: search across episodes and timestamped transcripts, Discord and Patreon sign-in, a members-only video channel with a live guide, daily games with leaderboards, and a live radio player.',
+      ],
       image: { src: '/lotd-preview.webp', alt: 'Live On Tape Delay homepage with the latest episode and CDIR radio player', width: 1200, height: 590 },
       link: 'https://liveontapedelay.com/',
       linkLabel: 'Visit liveontapedelay.com',
@@ -56,7 +62,13 @@ export default function Portfolio() {
                   {project.badge}
                 </span>
               )}
-              <p className="text-studio-muted leading-relaxed mb-5">{project.description}</p>
+              <div className="space-y-3 mb-5">
+                {project.description.map((paragraph) => (
+                  <p key={paragraph} className="text-studio-muted leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
               {/* Pinned to the bottom so images and links line up across cards of different text lengths */}
               <div className="mt-auto">
                 {project.image && (
