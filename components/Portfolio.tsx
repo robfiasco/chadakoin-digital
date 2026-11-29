@@ -3,21 +3,6 @@
 export default function Portfolio() {
   const projects = [
     {
-      title: 'Jamestown Tarp Skunks Fan Guide',
-      badge: null,
-      description: [
-        'An independent fan guide for the Tarp Skunks: schedule, archive, promotions and team history. The team linked to it from their site and used the ticket stubs I designed on their game broadcast.',
-      ],
-      image: {
-        src: '/tarp-skunks-preview.webp',
-        alt: 'Jamestown Tarp Skunks Fan Guide schedule page',
-        width: 800,
-        height: 416,
-      },
-      link: 'https://tarp-skunks-2026.vercel.app/',
-      linkLabel: 'Preview the fan guide',
-    },
-    {
       title: 'CDIR',
       badge: null,
       description: [
@@ -38,6 +23,21 @@ export default function Portfolio() {
       image: { src: '/lotd-preview.webp', alt: 'Live On Tape Delay homepage with the latest episode and CDIR radio player', width: 1200, height: 590 },
       link: 'https://liveontapedelay.com/',
       linkLabel: 'Visit liveontapedelay.com',
+    },
+    {
+      title: 'Jamestown Tarp Skunks Fan Guide',
+      badge: null,
+      description: [
+        'An independent fan guide for the Tarp Skunks: schedule, archive, promotions and team history. The team linked to it from their site and used the ticket stubs I designed on their game broadcast.',
+      ],
+      image: {
+        src: '/tarp-skunks-preview.webp',
+        alt: 'Jamestown Tarp Skunks Fan Guide schedule page',
+        width: 800,
+        height: 416,
+      },
+      link: 'https://tarp-skunks-2026.vercel.app/',
+      linkLabel: 'Preview the fan guide',
     },
   ];
 
