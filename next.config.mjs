@@ -2,6 +2,17 @@
 const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  // One canonical host. Next keeps the query string on redirects automatically.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www\\.chadakoindigital\\.com' }],
+        destination: 'https://chadakoindigital.com/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

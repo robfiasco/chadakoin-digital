@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import BookingButton from '@/components/BookingButton';
 import { BOOKING_NOTE } from '@/lib/contact';
 import { SERVICES, SITE_URL, getService } from '@/lib/services';
+import { faqJsonLd, serviceJsonLd, toJsonLd } from '@/lib/schema';
 
 // Only the four known services exist; anything else is a 404 instead of a runtime render.
 export const dynamicParams = false;
@@ -42,11 +43,13 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(serviceJsonLd(service)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd(service)) }} />
       <Navigation />
       <main className="relative px-6 pt-36 pb-24">
         <article className="max-w-3xl mx-auto">
           <a
-            href="/#services"
+            href="/services"
             className="inline-flex items-center gap-2 min-h-[44px] mb-6 text-accent-blue hover:text-accent-teal transition-colors"
           >
             <span aria-hidden="true">&larr;</span>
@@ -55,11 +58,18 @@ export default async function ServicePage({ params }: Props) {
           <div className="accent-line mb-6" />
           <h1 className="section-title mb-8">{service.h1}</h1>
 
-          <div className="space-y-5">
-            {service.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)} className="section-copy">
-                {paragraph}
-              </p>
+          <div className="space-y-10">
+            {service.sections.map((section) => (
+              <section key={section.heading}>
+                <h2 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-3">{section.heading}</h2>
+                <div className="space-y-5">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)} className="section-copy">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
@@ -74,6 +84,18 @@ export default async function ServicePage({ params }: Props) {
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
+
+          <section className="mt-12">
+            <h2 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-6">Frequently asked questions</h2>
+            <div className="space-y-6">
+              {service.faq.map((item) => (
+                <div key={item.q}>
+                  <h3 className="font-display font-semibold text-studio-text mb-1">{item.q}</h3>
+                  <p className="section-copy">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <div className="mt-10">
             <BookingButton />

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
-import { BOOKING_URL } from '@/lib/contact';
 import { SITE_URL } from '@/lib/services';
+import { businessJsonLd, toJsonLd } from '@/lib/schema';
 
 // Self-hosted at build time so the page doesn't wait on a render-blocking Google Fonts stylesheet.
 const outfit = Outfit({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-outfit' });
@@ -34,38 +34,6 @@ export const metadata: Metadata = {
   },
 };
 
-const towns = ['Jamestown', 'Lakewood', 'Falconer', 'Celoron', 'Bemus Point', 'Fredonia', 'Dunkirk'];
-
-// Town and state only, and no phone or email: those stay behind the click-to-reveal buttons.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Chadakoin Digital',
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon.png`,
-  image: `${SITE_URL}/og-image.png`,
-  description:
-    'One-person software studio in Jamestown, NY building custom websites, booking and ordering tools, dashboards and automation for local businesses.',
-  founder: { '@type': 'Person', name: 'Rob Fiasco' },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Jamestown',
-    addressRegion: 'NY',
-    addressCountry: 'US',
-  },
-  areaServed: [
-    ...towns.map((town) => ({ '@type': 'City', name: `${town}, NY` })),
-    { '@type': 'City', name: 'Warren, PA' },
-  ],
-  priceRange: '$$',
-  sameAs: ['https://apps.apple.com/us/app/chadakoin-now/id6783802593'],
-  potentialAction: {
-    '@type': 'ReserveAction',
-    target: BOOKING_URL,
-    name: 'Book a free 30-minute chat',
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -74,7 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`scroll-smooth ${outfit.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(businessJsonLd) }} />
         {children}
       </body>
     </html>
