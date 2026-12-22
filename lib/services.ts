@@ -9,6 +9,8 @@ export type Service = {
   description: string;
   h1: string;
   cardTitle: string;
+  // Service JSON-LD name/serviceType when it should differ from the H1 and card title.
+  schemaName?: string;
   summary: string;
   startingPrice: number;
   price: string;
@@ -40,11 +42,12 @@ const TOOL_CARE_FAQ: FaqItem = {
 export const SERVICES: Service[] = [
   {
     slug: 'websites',
-    title: 'Websites for Jamestown Businesses | Chadakoin Digital',
+    title: 'Website Design in Jamestown, NY | Chadakoin Digital',
     description:
-      'Fast, simple websites for Jamestown businesses: hours, menu or services, contact info and a map. Starting at $500, usually live in under a week.',
-    h1: 'Websites for Jamestown businesses',
+      'Custom website design in Jamestown, NY for local businesses: fast, simple sites with your hours, menu or services, and a map. Starting at $500, usually live in under a week.',
+    h1: 'Website design for Jamestown, NY businesses',
     cardTitle: 'Business website',
+    schemaName: 'Website Design',
     summary: "A fast, simple site with your menu, hours and prices in one place, and an 'Updated' date people can trust.",
     startingPrice: 500,
     price: 'Starting at $500.',
@@ -54,11 +57,11 @@ export const SERVICES: Service[] = [
       {
         heading: 'The problem it solves',
         paragraphs: [
-          "When I want to eat out, I look for the menu first. Too often all I find is a Facebook page, which not everyone has anymore, or a photo of a menu posted six months to three years ago that I can't trust. A website from me fixes both. Your menu, hours and prices are on one page anyone can open without an account, and I update it whenever something changes, so the 'Updated' date on the page is always true.",
+          "I do website design for local businesses in Jamestown, NY and across Chautauqua County. When I want to eat out, I look for the menu first. Too often all I find is a Facebook page, which not everyone has anymore, or a photo of a menu posted six months to three years ago that I can't trust. A website from me fixes both. Your menu, hours and prices are on one page anyone can open without an account, and I update it whenever something changes, so the 'Updated' date on the page is always true.",
         ],
       },
       {
-        heading: 'What you get',
+        heading: 'Website design for Jamestown and Chautauqua County businesses',
         paragraphs: [
           'I keep these sites fast and simple. They load quickly on a phone, they are easy to read, and they show up properly when someone searches for you or shares your link. You do not need to learn a website builder or keep up with plugins. When your hours or prices change, you send me a message and I update it. A text with the new price or special is enough.',
         ],
@@ -78,8 +81,8 @@ export const SERVICES: Service[] = [
     ],
     faq: [
       {
-        q: 'How much does a website cost?',
-        a: 'Websites start at $500. You get a fixed quote before any work begins, so you know the price up front.',
+        q: 'How much does website design cost?',
+        a: 'Website design starts at $500. You get a fixed quote before any work begins, so you know the price up front.',
       },
       {
         q: 'How long does it take?',
