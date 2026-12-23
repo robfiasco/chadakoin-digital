@@ -54,6 +54,12 @@ export default function CarePlan() {
           ))}
         </div>
 
+        {/* Scope note only: the plan terms above are unchanged */}
+        <p className="section-copy max-w-3xl mb-8">
+          These plans are for websites and individual tools. Hosting and support for larger custom systems are
+          scoped separately with the project.
+        </p>
+
         <BookingButton />
       </div>
     </section>

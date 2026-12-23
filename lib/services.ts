@@ -15,10 +15,15 @@ export type Service = {
   schemaName?: string;
   // Card text on the homepage and /services: a recognizable problem, then what it becomes.
   summary: string;
-  startingPrice: number;
+  // Null for custom-quote services: no published price, and no price in the Service structured data.
+  startingPrice: number | null;
   price: string;
   timeline: string;
-  carePlan: string;
+  // Care plan link text, for services the published care plans cover. Larger systems use supportNote.
+  carePlan?: string;
+  supportNote?: string;
+  // Case study that shows this kind of work.
+  related?: { label: string; href: string };
   sections: ServiceSection[];
   faq: FaqItem[];
 };
@@ -40,23 +45,181 @@ const TOOL_CARE_FAQ: FaqItem = {
   q: 'Is there a monthly fee?',
   a: 'Only if you want the care plan, which starts at $50 a month depending on what the tool does.',
 };
+// For custom-quote work: $35 an hour is for small changes, not for building the system.
+const CUSTOM_COST_FAQ: FaqItem = {
+  q: 'What does it cost?',
+  a: 'Every project is quoted individually based on scope. After discovery you get a written scope and a fixed quote before any work begins. Larger systems can be built in phases, each with its own scope and price.',
+};
+const CUSTOM_TIMELINE_FAQ: FaqItem = {
+  q: 'How long does it take?',
+  a: 'It depends on scope. We agree on a timeline and milestones during discovery, before any work begins.',
+};
+const CUSTOM_SUPPORT_FAQ: FaqItem = {
+  q: 'What happens after launch?',
+  a: 'Hosting and ongoing support for a larger system are scoped with the project, so you know what is covered and what it costs. Minor changes and small fixes are $35 an hour. New features or a new phase get their own quote.',
+};
+const CUSTOM_EXISTING_FAQ: FaqItem = {
+  q: 'Do I need custom software at all?',
+  a: 'Not always. If an existing product already fits the way you work, I will tell you. Custom makes sense when your process is a real part of how you do business and the tools you have keep getting in the way.',
+};
+
+// Display order for the homepage cards and /services: custom systems first, the starter website offer last.
+const ORDER = ['custom-software', 'app-development', 'dashboards', 'automation', 'booking-and-ordering', 'websites'];
 
 // Single source for the homepage cards (components/Offers.tsx), the /services hub and each service page.
-export const SERVICES: Service[] = [
+const ALL_SERVICES: Service[] = [
+  {
+    slug: 'custom-software',
+    title: 'Custom Business Software in Jamestown, NY | Chadakoin Digital',
+    description:
+      'Custom business software for Jamestown and Chautauqua County businesses: one system for intake, inventory, sales, workflows and reporting, built around how you work. Custom quote after a free 30-min chat.',
+    h1: 'Custom business software',
+    cardTitle: 'Custom business software',
+    schemaName: 'Custom Business Software Development',
+    linkLabel: 'More about custom software',
+    summary:
+      'Your business runs on a spreadsheet nobody else understands, plus apps that never quite agree. One system built around how you work: intake, inventory, transactions, workflows, reporting, roles and admin tools.',
+    startingPrice: null,
+    price: 'Custom quote.',
+    timeline: 'Scope and timeline agreed during discovery.',
+    supportNote: 'Hosting and support are scoped with the project.',
+    related: { label: 'See the Golden Spike Goods case study', href: '/#golden-spike-goods' },
+    sections: [
+      {
+        heading: 'The problem it solves',
+        paragraphs: [
+          'Most small businesses start with a spreadsheet and a handful of apps. That works for a while. Then the spreadsheet grows formulas only one person understands, the same information gets typed into three places, and answering a simple question means digging through all of them.',
+          'Custom business software brings those pieces into one application built around the way your business actually works, instead of bending your process to fit a product built for someone else.',
+        ],
+      },
+      {
+        heading: 'What it can look like',
+        paragraphs: [
+          'Inventory and order management: items come in, get checked, priced and listed, and you can see where everything is at a glance.',
+          'Reporting and reconciliation: sales, expenses and fees in one place, with checks that catch numbers that do not add up.',
+          'Internal portals and admin tools: the screens your team uses every day, with the right access for each role.',
+          'Consignment, commissions or payouts: splits worked out the same way every time, with statements you can hand to people.',
+        ],
+      },
+      {
+        heading: 'How a project works',
+        paragraphs: [
+          'Discovery: we start with a free 30-min chat, then I learn how the work flows today, where it breaks down and what a better version looks like.',
+          'Scope: you get a written scope and a fixed quote before any work begins. Larger systems can be split into phases, each with its own scope and milestones.',
+          'Data and integrations: we decide what data comes over from your spreadsheets or current tools, and which systems need to connect.',
+          'Build and test: I build it, test it against real scenarios from your business, and we review it together before anyone relies on it.',
+          'Launch and handoff: we move your data over, switch on the new system, and I walk you and your team through it. Ongoing support is agreed up front.',
+        ],
+      },
+      {
+        heading: 'An example from my own business',
+        paragraphs: [
+          'I have run Golden Spike Goods, a resale business, since 2019. It outgrew a complicated Google spreadsheet, so I built an internal operations system to replace it, from item intake and listing through sales, expenses, consignment and reporting.',
+        ],
+      },
+      {
+        heading: 'Pricing and timeline',
+        paragraphs: [
+          'Custom software is quoted individually because every business is different. After discovery you get a fixed quote and a timeline we both agree on. Hosting and ongoing support are scoped with the project.',
+        ],
+      },
+    ],
+    faq: [
+      CUSTOM_COST_FAQ,
+      CUSTOM_TIMELINE_FAQ,
+      CUSTOM_EXISTING_FAQ,
+      {
+        q: 'Can it work with the tools I already use?',
+        a: 'Often, yes. When a tool you rely on has a way to connect, such as an API or a data export, the new system can work alongside it. We sort out which connections make sense during discovery.',
+      },
+      CUSTOM_SUPPORT_FAQ,
+      MEETING_FAQ,
+    ],
+  },
+  {
+    slug: 'app-development',
+    title: 'Web & Mobile App Development, Jamestown NY | Chadakoin Digital',
+    description:
+      'Web and mobile app development in Jamestown, NY: member portals, community apps, interactive platforms and iOS/web experiences for Chautauqua County organizations. Custom quote after a free 30-min chat.',
+    h1: 'Web and mobile app development',
+    cardTitle: 'Web & mobile applications',
+    schemaName: 'Web and Mobile App Development',
+    linkLabel: 'More about apps',
+    summary:
+      'You want members, customers or your community to do more than read a page. Member portals, interactive platforms, community apps and iOS/web experiences built for your audience.',
+    startingPrice: null,
+    price: 'Custom quote.',
+    timeline: 'Scope and timeline agreed during discovery.',
+    supportNote: 'Hosting and support are scoped with the project.',
+    related: { label: 'See the Live On Tape Delay case study', href: '/#live-on-tape-delay' },
+    sections: [
+      {
+        heading: 'The problem it solves',
+        paragraphs: [
+          'A website tells people about you. An app gives them something to do: sign in, check what is new, take part, and come back. If your members, customers or community keep asking for more than a page can give them, an app may be the right next step.',
+        ],
+      },
+      {
+        heading: 'What it can look like',
+        paragraphs: [
+          'Member portals: sign-in, members-only content and the information your members ask you for most.',
+          'Community and event tools: schedules, local information, reminders and updates in one place people actually open.',
+          'Interactive experiences: games, challenges, standings and shareable results that give people a reason to return.',
+          'iOS and web: one app that works in the browser and on the iPhone, built from a single codebase.',
+        ],
+      },
+      {
+        heading: 'How a project works',
+        paragraphs: [
+          'Discovery: we start with a free 30-min chat about who will use the app and what they need from it.',
+          'Scope: you get a written scope and a fixed quote before any work begins. Bigger apps can launch in phases, starting with what matters most.',
+          'Data and integrations: we decide where content comes from and which services the app connects to, such as sign-in, payments or existing feeds.',
+          'Build and test: I build it and test it on real phones and browsers, and we review it together before launch.',
+          'Launch and support: I handle the release, including App Store submission when there is an iOS app, and we agree on ongoing support up front.',
+        ],
+      },
+      {
+        heading: 'Apps I have built',
+        paragraphs: [
+          'Chadakoin Now is a local information app for Jamestown on iOS and the web. Live On Tape Delay is a media and community platform with episode search, member sign-in, games and standings. Both are my own independent projects.',
+        ],
+      },
+      {
+        heading: 'Pricing and timeline',
+        paragraphs: [
+          'Apps are quoted individually based on scope. After discovery you get a fixed quote and a timeline we both agree on. Hosting, App Store accounts and ongoing support are scoped with the project.',
+        ],
+      },
+    ],
+    faq: [
+      CUSTOM_COST_FAQ,
+      CUSTOM_TIMELINE_FAQ,
+      {
+        q: 'Do I need an iPhone app, or is a web app enough?',
+        a: 'It depends on your audience. A web app works on any phone without a download. An iOS app adds things like home screen widgets and notifications. We work out which fits during discovery.',
+      },
+      {
+        q: 'Can members sign in with an account they already have?',
+        a: 'Often, yes. Live On Tape Delay uses Discord and Patreon sign-in, for example. We pick the sign-in options that suit your members during discovery.',
+      },
+      CUSTOM_SUPPORT_FAQ,
+      MEETING_FAQ,
+    ],
+  },
   {
     slug: 'websites',
     title: 'Website Design in Jamestown, NY | Chadakoin Digital',
     description:
       'Custom website design in Jamestown, NY for local businesses: fast, simple sites with your hours, menu or services, and a map. Starting at $500, usually live in under a week.',
     h1: 'Website design for Jamestown, NY businesses',
-    cardTitle: 'Business website',
+    cardTitle: 'Business websites',
     schemaName: 'Website Design',
     linkLabel: 'More about websites',
     summary:
       "Your menu is a photo from two years ago, or your hours only live on Facebook. A fast, simple site puts your menu, hours and prices in one place, with an 'Updated' date people can trust.",
     startingPrice: 500,
-    price: 'Starting at $500.',
-    timeline: 'Usually under a week once I have your info.',
+    price: 'Starting at $500 to modernize an existing site.',
+    timeline: 'Simple sites are usually live in under a week once I have your info.',
     carePlan: 'Add the care plan for $30 a month',
     sections: [
       {
@@ -74,7 +237,7 @@ export const SERVICES: Service[] = [
       {
         heading: 'How it works',
         paragraphs: [
-          'The process is short. We talk for half an hour about what you need, you send me your details and any photos you want to use, and I build it. Sites are usually live in under a week once I have your info.',
+          'The process is short. We talk for half an hour about what you need, you send me your details and any photos you want to use, and I build it. Simple sites are usually live in under a week once I have your info.',
         ],
       },
       {
@@ -86,7 +249,8 @@ export const SERVICES: Service[] = [
       {
         heading: 'Pricing and timeline',
         paragraphs: [
-          'Pricing starts at $500, and you get a fixed quote before any work begins. Changes and small jobs after launch are $35 an hour. For local businesses I am also open to barter, such as a trade for services, goods or ad space.',
+          'Pricing starts at $500 for modernizing an existing website using the information and content your business already has, or a similarly straightforward new site. Additional pages, custom integrations, booking systems, customer accounts, heavy content work or other substantial features are quoted separately.',
+          'Either way, you get a fixed quote before any work begins. Changes and small jobs after launch are $35 an hour. For local businesses I am also open to barter, such as a trade for services, goods or ad space.',
         ],
       },
     ],
@@ -96,8 +260,12 @@ export const SERVICES: Service[] = [
         a: 'Website design starts at $500. You get a fixed quote before any work begins, so you know the price up front.',
       },
       {
+        q: 'What does the $500 starting price include?',
+        a: 'It covers a scoped modernization of your existing website using the information and content your business already has, or a similarly straightforward new site. Additional pages, custom integrations, booking systems, customer accounts, heavy content work or other substantial features are quoted separately.',
+      },
+      {
         q: 'How long does it take?',
-        a: 'Sites are usually live in under a week once I have your info.',
+        a: 'Simple sites are usually live in under a week once I have your info. Larger sites get a timeline with their quote.',
       },
       CHANGES_FAQ,
       {
@@ -114,7 +282,7 @@ export const SERVICES: Service[] = [
     description:
       'Let customers book appointments or place orders online, and see it all in one place. Starting at $1,000, usually 1 to 2 weeks. Jamestown, NY.',
     h1: 'Online booking and ordering setup',
-    cardTitle: 'Booking or ordering setup',
+    cardTitle: 'Booking & ordering',
     linkLabel: 'More about booking and ordering',
     summary:
       "Appointments come in by text and orders are scattered across calls and messages. Customers book or order online, and you see it all in one place.",
@@ -138,7 +306,7 @@ export const SERVICES: Service[] = [
       {
         heading: "Who it's for",
         paragraphs: [
-          'This works for salons, repair shops, studios, food businesses, rental gear, classes and anyone else who takes appointments or orders. If an off-the-shelf tool already fits you, I will tell you and help you set it up. If it does not, I build something that does.',
+          'This works for salons, repair shops, studios, food businesses, rental gear, classes and anyone else who takes appointments or orders. If an existing booking or payment platform already fits, I will tell you, and I can connect it to your site when that makes sense. If nothing fits, I build something that does.',
         ],
       },
       {
@@ -175,10 +343,10 @@ export const SERVICES: Service[] = [
     description:
       'Turn the spreadsheets you run your business on into one dashboard that updates itself. Starting at $400, usually about a week. Jamestown, NY.',
     h1: 'Spreadsheet to dashboard',
-    cardTitle: 'Spreadsheet to dashboard',
+    cardTitle: 'Dashboards & reporting',
     linkLabel: 'More about dashboards',
     summary:
-      "Inventory lives in a spreadsheet and someone rebuilds the same report by hand every week. Your numbers, reports and inventory in one place that updates itself.",
+      "Inventory lives in a spreadsheet and someone rebuilds the same report by hand every week. Dashboards, imports and reporting tools put your numbers in one place that updates itself.",
     startingPrice: 400,
     price: 'Starting at $400.',
     timeline: 'Usually about a week.',
@@ -232,17 +400,17 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'automation',
-    title: 'Business Automation and Custom Tools | Chadakoin Digital',
+    title: 'Business Automation and Integrations | Chadakoin Digital',
     description:
-      'Hand off the workflow that wastes your time every day. Automation starts at $300; larger custom tools are quoted after a free 30-min chat.',
-    h1: 'Automation and custom tools',
-    cardTitle: 'Automation or custom tool',
+      'Hand off the workflow that wastes your time every day and connect the tools you already use. Automation starts at $300 in Jamestown, NY; larger systems are quoted after a free 30-min chat.',
+    h1: 'Automation and integrations',
+    cardTitle: 'Automation & integrations',
     linkLabel: 'More about automation',
     summary:
-      "Copying orders into a spreadsheet or sending the same reminder every day. One workflow that wastes your time, handled for you, plus integrations and custom internal tools.",
+      "Copying orders into a spreadsheet or sending the same reminder every day. One bounded workflow, handled for you, and your systems connected through APIs or other integrations.",
     startingPrice: 300,
     price: 'Starting at $300.',
-    timeline: 'Larger custom tools are quoted after a free 30-min chat.',
+    timeline: 'Larger systems are quoted after a free 30-min chat.',
     carePlan: 'Add the care plan from $50 a month',
     sections: [
       {
@@ -258,9 +426,9 @@ export const SERVICES: Service[] = [
         ],
       },
       {
-        heading: 'Custom tools',
+        heading: 'When it is bigger than one workflow',
         paragraphs: [
-          'Sometimes the right answer is bigger than one automation: a small custom tool built around how your business works. Those are quoted after a free 30-min chat, so you know the scope and the price before anything starts.',
+          'Sometimes the right answer is bigger than one automation: a custom system built around how your business works. That is custom business software, quoted after a free 30-min chat, so you know the scope and the price before anything starts.',
         ],
       },
       {
@@ -282,8 +450,8 @@ export const SERVICES: Service[] = [
         a: 'Single automations start at $300. You get a fixed quote before any work begins, so you know the price up front.',
       },
       {
-        q: 'What about a bigger custom tool?',
-        a: 'Larger custom tools are quoted after a free 30-min chat, so you know the scope and the price before anything starts.',
+        q: 'What about something bigger?',
+        a: 'Larger systems are custom business software, quoted after a free 30-min chat, so you know the scope and the price before anything starts.',
       },
       CHANGES_FAQ,
       TOOL_CARE_FAQ,
@@ -292,6 +460,8 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+export const SERVICES: Service[] = ORDER.map((slug) => ALL_SERVICES.find((service) => service.slug === slug)!);
 
 export function getService(slug: string) {
   return SERVICES.find((service) => service.slug === slug);

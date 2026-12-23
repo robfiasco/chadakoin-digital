@@ -1,6 +1,7 @@
 export default function Portfolio() {
   const projects = [
     {
+      id: 'cdir',
       title: 'CDIR',
       badge: null,
       purpose:
@@ -15,19 +16,22 @@ export default function Portfolio() {
       linkLabel: 'Open Project',
     },
     {
+      id: 'live-on-tape-delay',
       title: 'Live On Tape Delay',
-      badge: null,
-      purpose: 'More than 600 episodes needed a home where listeners could actually find what they were looking for.',
-      shows: 'Search, member sign-in, members-only content, games and leaderboards',
+      badge: 'Media and community platform',
+      purpose:
+        'I built a media and community platform that gives listeners a reason to return between episodes, not just a place to find the weekly podcast.',
+      shows: 'Search and playback, member sign-in, integrations, games, standings and shareable results',
       description: [
-        "Designed and shipped the full site for Jamestown's longest-running podcast, with all 600+ episodes in one place.",
-        'Under the hood: search across episodes and timestamped transcripts, Discord and Patreon sign-in, a members-only video channel with a live guide, daily games with leaderboards, and a live radio player.',
+        "Independently designed and built for Jamestown's longest-running podcast: search and playback across more than 600 episodes, including timestamped transcripts, plus live CDIR radio and a members-only video channel with a live guide.",
+        'Members sign in with Discord or Patreon and play interactive games and daily challenges, with streaks, engagement points, weekly and seasonal standings, and personalized result cards they can share.',
       ],
       image: { src: '/lotd-preview.webp', alt: 'Live On Tape Delay homepage with the latest episode and CDIR radio player', width: 1200, height: 590 },
       link: 'https://liveontapedelay.com/',
       linkLabel: 'Visit liveontapedelay.com',
     },
     {
+      id: 'tarp-skunks',
       title: 'Jamestown Tarp Skunks Fan Guide',
       badge: null,
       purpose: 'Fans needed the schedule, promotions and team history in one easy place.',
@@ -62,7 +66,8 @@ export default function Portfolio() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <article
-              key={project.title}
+              key={project.id}
+              id={project.id}
               className="flex flex-col p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors"
             >
               <h3 className="text-xl font-display font-bold text-studio-text mb-3">{project.title}</h3>

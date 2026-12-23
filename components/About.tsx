@@ -1,4 +1,4 @@
-// Background is described in plain terms only: no titles, employers, dates or numbers that aren't confirmed.
+// Timeline and background as Rob confirmed them (Dec 2026). No titles, employers or numbers beyond these.
 const projects = [
   { label: 'Live On Tape Delay', href: 'https://liveontapedelay.com/', text: 'the podcast I co-host' },
   { label: 'CDIR', href: 'https://radio.chadakoindigital.com/', text: 'a 24/7 internet radio station for Jamestown-area music' },
@@ -15,21 +15,25 @@ export default function About() {
         <div className="glass rounded-2xl p-8 md:p-14 border border-white/10">
           <div className="max-w-3xl space-y-5">
             <p className="section-copy">
-              I&apos;m Rob Fiasco, the founder of Chadakoin Digital. I grew up in Jamestown, left in my late
-              twenties to live in several other parts of the country, and spent years working in business
-              operations, customer experience, financial technology and digital assets before coming back home.
+              I&apos;m Rob Fiasco, the founder of Chadakoin Digital. I grew up in Jamestown, left in 2007 and
+              returned in 2025. During those 18 years, I built a career spanning enterprise software
+              implementation, customer experience, financial technology and treasury operations.
             </p>
             <p className="section-copy">
-              That work covered financial operations and treasury, operational risk and fraud controls,
-              reporting and data reconciliation, and improving processes that ran across several teams. I
-              understand how businesses operate, not just how software is built. Again and again I saw how much
-              time businesses lose to disconnected systems, repetitive processes and technology that
-              doesn&apos;t quite fit the way people work.
+              I spent nine years working with enterprise resource planning software, helping businesses
+              implement systems, troubleshoot complex workflows, test software and translate operational needs
+              into technical solutions. I then spent five years in fintech, working across customer experience,
+              payments, operational risk, reporting and financial operations.
+            </p>
+            <p className="section-copy text-studio-text font-semibold">
+              I understand how businesses operate, not just how software is built.
             </p>
             <p className="section-copy">
-              Chadakoin Digital brings that experience to local businesses. I pair it with modern software
-              development tools to build practical, affordable solutions. You work directly with me, from the first conversation through launch and ongoing
-              support.
+              Chadakoin Digital began taking shape in late 2025 while I was still working full time, starting
+              with CDIR internet radio and evolving into Chadakoin Now and other independent products. What
+              began as building useful things for myself and my community developed into an opportunity to make
+              custom software accessible to small businesses. You work directly with me, from the first
+              conversation through launch and ongoing support.
             </p>
           </div>
 

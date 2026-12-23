@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Offers from '@/components/Offers';
 import CarePlan from '@/components/CarePlan';
 import ChadakoinNow from '@/components/ChadakoinNow';
+import GoldenSpikeGoods from '@/components/GoldenSpikeGoods';
 import Portfolio from '@/components/Portfolio';
 import HowIWork from '@/components/HowIWork';
 import FlexiblePayment from '@/components/FlexiblePayment';
@@ -25,6 +26,7 @@ export default function Home() {
         <Offers />
         <CarePlan />
         <ChadakoinNow />
+        <GoldenSpikeGoods />
         <Portfolio />
         <HowIWork />
         <FlexiblePayment />

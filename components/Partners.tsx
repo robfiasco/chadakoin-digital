@@ -11,9 +11,10 @@ export default function Partners() {
                 Designers, marketers and agencies
               </h2>
               <p className="text-studio-muted leading-relaxed md:text-lg">
-                Already working with a designer or marketing professional? I&apos;m happy to provide the technical
-                development behind their ideas. I also welcome collaborative projects, referrals and subcontracting
-                work from freelancers and agencies who need a reliable development partner.
+                Already working with a designer or marketing professional? I&apos;m happy to provide the custom
+                software, applications and technical implementation behind their ideas. I also welcome
+                collaborative projects, referrals and subcontracting work from local designers, marketers,
+                freelancers and agencies who need a reliable technical partner.
               </p>
             </div>
           </div>

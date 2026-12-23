@@ -8,7 +8,8 @@ export default function Offers() {
         <h2 className="section-title mb-6">What I build for local businesses</h2>
         <p className="section-copy max-w-3xl mb-12">
           If your business runs on spreadsheets, paper, or tools that don&apos;t talk to each other, I can
-          replace the messy part with something that works.
+          build a system around the way you work, or start smaller with one workflow, a dashboard or a
+          modern website.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-6 mb-10">
@@ -32,12 +33,14 @@ export default function Offers() {
         </div>
 
         <p className="section-copy max-w-4xl mb-4">
-          Every price is a starting point, and you get a fixed quote before any work begins. Changes and
-          small jobs are $35 an hour. Open to barter on any of these.
+          Every price is a starting point, and larger systems are quoted on their own scope. Either way, you
+          get a fixed quote before any work begins. Minor changes and small jobs are $35 an hour. Open to
+          barter on any of these.
         </p>
         <p className="section-copy max-w-4xl">
-          Custom isn&apos;t always the answer. If an existing tool already does the job, I&apos;ll tell you and
-          help you set it up instead.
+          Custom isn&apos;t always the answer. If a product you can already use does the job, I&apos;ll tell
+          you. When a third-party tool such as a booking or payment platform is the right fit, I can connect it
+          to what you have.
         </p>
       </div>
     </section>

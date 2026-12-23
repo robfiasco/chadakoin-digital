@@ -21,7 +21,7 @@ export const businessJsonLd = {
   logo: `${SITE_URL}/icon.png`,
   image: `${SITE_URL}/og-image.png`,
   description:
-    'One-person software studio in Jamestown, NY building custom websites, booking and ordering tools, dashboards and automation for local businesses.',
+    'One-person software studio in Jamestown, NY building custom business software, web and mobile apps, dashboards, automation, booking and ordering tools and websites for local businesses.',
   founder: { '@type': 'Person', name: 'Rob Fiasco' },
   address: {
     '@type': 'PostalAddress',
@@ -56,11 +56,14 @@ export function serviceJsonLd(service: Service) {
     url,
     provider: { '@type': 'ProfessionalService', '@id': BUSINESS_ID, name: 'Chadakoin Digital', url: SITE_URL },
     areaServed: AREA_SERVED,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: service.startingPrice, priceCurrency: 'USD' },
-    },
+    // Custom-quote services publish no price, so they get no Offer.
+    ...(service.startingPrice != null && {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'USD',
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: service.startingPrice, priceCurrency: 'USD' },
+      },
+    }),
   };
 }
 

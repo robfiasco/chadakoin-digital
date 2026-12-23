@@ -7,7 +7,7 @@ import { SERVICES, SITE_URL } from '@/lib/services';
 
 const title = 'Services for Jamestown Businesses | Chadakoin Digital';
 const description =
-  'Websites, online booking and ordering, dashboards and automation for Jamestown, NY businesses. Fixed quotes before any work begins.';
+  'Custom business software, web and mobile apps, dashboards, automation, booking and ordering, and websites for Jamestown, NY businesses. Fixed quotes before any work begins.';
 const url = `${SITE_URL}/services`;
 
 export const metadata: Metadata = {
@@ -36,7 +36,8 @@ export default function ServicesPage() {
           <h1 className="section-title mb-6">Services for Jamestown businesses</h1>
           <p className="section-copy max-w-3xl mb-12">
             If your business runs on spreadsheets, paper, or tools that don&apos;t talk to each other, I can
-            replace the messy part with something that works.
+            build a system around the way you work, or start smaller with one workflow, a dashboard or a
+            modern website.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 mb-10">
@@ -64,8 +65,9 @@ export default function ServicesPage() {
           </div>
 
           <p className="section-copy max-w-4xl mb-10">
-            Every price is a starting point, and you get a fixed quote before any work begins. Changes and
-            small jobs are $35 an hour. Open to barter on any of these.
+            Every price is a starting point, and larger systems are quoted on their own scope. Either way, you
+            get a fixed quote before any work begins. Minor changes and small jobs are $35 an hour. Open to
+            barter on any of these.
           </p>
 
           <BookingButton />

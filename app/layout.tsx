@@ -9,14 +9,14 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['400', '500', '600', '700',
 
 const title = 'Chadakoin Digital | Custom software for Jamestown businesses';
 const description =
-  'Custom software for Jamestown, NY and Chautauqua County businesses: websites, apps, booking and ordering, dashboards and automation from a one-person local studio.';
+  'Custom software for Jamestown, NY and Chautauqua County businesses: business management systems, web and mobile apps, dashboards, automation, booking and ordering, and websites from a one-person local studio.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
   keywords:
-    'Rob Fiasco, Chadakoin Digital, custom software, Jamestown NY, local business, dashboards, scheduling, automation, websites',
+    'Rob Fiasco, Chadakoin Digital, custom software, business software, app development, Jamestown NY, Chautauqua County, local business, dashboards, scheduling, automation, websites',
   authors: [{ name: 'Rob Fiasco' }],
   openGraph: {
     title,

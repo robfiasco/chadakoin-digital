@@ -1,3 +1,14 @@
+# 2027 Positioning - December 23, 2026
+
+Custom software business that also builds websites. Targeted refinement, not a redesign. All published prices and care plan terms unchanged.
+
+- **Services**: order is now custom business software, web & mobile applications, dashboards & reporting, automation & integrations, booking & ordering, business websites (homepage and `/services`, from `lib/services.ts`). New pages `/services/custom-software` and `/services/app-development` (custom quote, no price in structured data). The four existing URLs and prices are kept. The $500 website offer is defined as modernizing an existing site with existing content. Existing-tool copy now says Rob connects third-party tools when justified, not that he sets up DIY platforms.
+- **Hero**: new supporting copy and "Enterprise experience. Small business focus." Chadakoin Now is a text link under the CTAs instead of a third button.
+- **Golden Spike Goods**: new featured case study (`components/GoldenSpikeGoods.tsx`) with the demo-data dashboard screenshot and a full-size link.
+- **Live On Tape Delay**: card describes the media and community platform (games, challenges, streaks, standings, shareable results). Cards have anchors (`#live-on-tape-delay`).
+- **About**: 2007 to 2025 timeline, nine years ERP, five years fintech, how Chadakoin Digital started.
+- **How I work / Care / Partners**: phased delivery for larger systems; $35/hour limited to minor changes; care plans scoped to websites and individual tools; AI paragraph no longer claims speed or cost savings; partners copy covers custom software and apps.
+
 # Website Refinement - December 23, 2026
 
 Evolution of the existing site, not a redesign. Prices and care plan terms unchanged.

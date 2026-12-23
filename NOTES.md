@@ -10,6 +10,7 @@ How to edit the site, and why it's built the way it is. For setup and deployment
 | Care plan terms and prices | `components/CarePlan.tsx` |
 | Hero headline and intro | `components/Hero.tsx` |
 | Chadakoin Now feature | `components/ChadakoinNow.tsx` |
+| Golden Spike Goods case study | `components/GoldenSpikeGoods.tsx` (demo-data screenshot in `public/images/projects/`) |
 | Other projects (CDIR, Live On Tape Delay, Tarp Skunks) | `components/Portfolio.tsx` |
 | Process steps and "What you can count on" | `components/HowIWork.tsx` |
 | Barter note | `components/FlexiblePayment.tsx` |
@@ -19,7 +20,7 @@ How to edit the site, and why it's built the way it is. For setup and deployment
 | Site title, description and business structured data | `app/layout.tsx`, `lib/schema.ts` |
 | Nav links | `components/Navigation.tsx` |
 
-**Adding a service:** add an entry to `SERVICES` in `lib/services.ts`. The homepage card, the `/services` hub, the service page, its structured data and the sitemap entry all come from that entry.
+**Adding a service:** add an entry to `ALL_SERVICES` in `lib/services.ts` and its slug to `ORDER` (display order: custom systems first, the $500 website offer last). Custom-quote services use `startingPrice: null`, which leaves the price out of the structured data. The homepage card, the `/services` hub, the service page, its structured data and the sitemap entry all come from that entry.
 
 ## Voice and content rules
 
@@ -46,6 +47,8 @@ These came out of earlier rounds of work (see `git log` and CHANGELOG):
 - **Favicon and Apple icon kept small** so they aren't truncated by nginx.
 - **Chadakoin Now is deliberately louder** than the other project cards (glass and glow), and the Tarp Skunks card goes last.
 - **www to apex redirect in `next.config.mjs`.** It works because Cloudflare and the proxy pass the original `Host` header through.
+- **Custom systems lead, websites are the entry offer** (Dec 2026). $500 covers modernizing an existing site with existing content; anything bigger is quoted separately. $35/hour is for minor changes, not for building custom software. Care plans cover websites and individual tools; larger systems scope hosting and support with the project.
+- **Golden Spike Goods screenshots:** only the supplied demo-data dashboard is public. Never publish real figures, records, the app URL or logins.
 - **Service pages target specific searches.** `/services/websites` targets "website design in Jamestown, NY" (Dec 2026). Keep titles, H1s and the Service `schemaName` consistent with the page copy.
 
 ## Before deploying

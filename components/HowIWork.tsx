@@ -5,11 +5,11 @@ const steps = [
   },
   {
     title: 'Recommend the right solution',
-    body: 'Sometimes that is something custom. Sometimes it is an existing tool set up properly. I will tell you which, and why.',
+    body: 'Sometimes that is something custom. Sometimes a product you can already use fits, or a third-party tool is worth connecting. I will tell you which, and why.',
   },
   {
     title: 'Agree on scope and a fixed price',
-    body: 'You get a fixed quote before any work begins, so you know what you are getting and what it costs.',
+    body: 'You get a written scope and a fixed quote before any work begins. Larger systems can be delivered in phases, with scope and milestones agreed up front.',
   },
   {
     title: 'Build and test',
@@ -21,7 +21,7 @@ const steps = [
   },
   {
     title: 'Ongoing support, as agreed',
-    body: 'The optional care plan, or changes at $35 an hour when you need them.',
+    body: 'The optional care plan, or minor changes at $35 an hour when you need them. Support for larger systems is scoped with the project.',
   },
 ];
 
@@ -61,8 +61,8 @@ export default function HowIWork() {
         </ol>
 
         <p className="section-copy max-w-4xl mb-12">
-          I use modern development tools, including AI-assisted ones where they help, to work faster and keep
-          costs down. The planning, the building, the testing and the accountability stay with me.
+          I use modern development tools, including AI-assisted ones where they help. The requirements, the
+          implementation, the testing and the accountability stay with me.
         </p>
 
         <h3 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-4">What you can count on</h3>

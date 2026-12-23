@@ -16,27 +16,31 @@ export default function Hero() {
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold leading-tight tracking-tight mb-8 text-studio-text">
             Custom software for Jamestown businesses.
           </h1>
-          <p className="text-lg sm:text-xl md:text-2xl text-studio-muted max-w-3xl leading-relaxed mb-10">
-            I&apos;m Rob Fiasco, and I build practical technology that helps Jamestown and Chautauqua County
-            businesses run better: websites, web and mobile apps, booking and ordering, dashboards,
-            automation and custom tools. You work directly with me from start to finish, which keeps projects
-            fast and affordable.
+          <p className="text-lg sm:text-xl md:text-2xl text-studio-muted max-w-3xl leading-relaxed mb-6">
+            I&apos;m Rob Fiasco. I build software around the way your business actually works. From modern
+            websites to complete business management systems, I help Jamestown and Chautauqua County
+            businesses simplify operations, connect their tools and spend less time doing things manually.
+          </p>
+          <p className="text-studio-text font-semibold text-lg sm:text-xl mb-10">
+            Enterprise experience. Small business focus.
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
             <BookingButton />
             <a href="#services" className={secondaryButton}>
               See what I build
             </a>
-            <a
-              href="https://now.chadakoindigital.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={secondaryButton}
-            >
-              Open Chadakoin Now
-            </a>
           </div>
           <p className="text-sm text-studio-muted mt-4">{BOOKING_NOTE}</p>
+          {/* A text link, not a third button, so the consultation stays the main call to action */}
+          <a
+            href="https://now.chadakoindigital.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[44px] mt-2 text-sm text-accent-blue hover:text-accent-teal transition-colors"
+          >
+            Or try Chadakoin Now, my local app for Jamestown
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
 

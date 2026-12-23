@@ -7,7 +7,7 @@ import { BOOKING_NOTE } from '@/lib/contact';
 import { SERVICES, SITE_URL, getService } from '@/lib/services';
 import { faqJsonLd, serviceJsonLd, toJsonLd } from '@/lib/schema';
 
-// Only the four known services exist; anything else is a 404 instead of a runtime render.
+// Only the known services exist; anything else is a 404 instead of a runtime render.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -76,13 +76,25 @@ export default async function ServicePage({ params }: Props) {
           <div className="glass mt-10 p-7 rounded-2xl border border-white/10">
             <p className="text-accent-teal font-semibold">{service.price}</p>
             <p className="text-sm text-studio-muted mt-1">{service.timeline}</p>
-            <a
-              href="/#care"
-              className="inline-flex items-center gap-2 min-h-[44px] mt-2 text-accent-blue hover:text-accent-teal transition-colors"
-            >
-              {service.carePlan}
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+            {service.supportNote && <p className="text-sm text-studio-muted mt-1">{service.supportNote}</p>}
+            {service.carePlan && (
+              <a
+                href="/#care"
+                className="inline-flex items-center gap-2 min-h-[44px] mt-2 text-accent-blue hover:text-accent-teal transition-colors"
+              >
+                {service.carePlan}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+            {service.related && (
+              <a
+                href={service.related.href}
+                className="flex items-center gap-2 min-h-[44px] text-accent-blue hover:text-accent-teal transition-colors"
+              >
+                {service.related.label}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
           </div>
 
           <section className="mt-12">
@@ -101,7 +113,7 @@ export default async function ServicePage({ params }: Props) {
             <h2 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-3">Getting started</h2>
             <p className="section-copy mb-6">
               Book a free 30-min chat and tell me what is slowing you down. I&apos;ll recommend what fits, whether
-              that is something built for you or an existing tool I help you set up, and you get a fixed quote
+              that is something built for you or a product you can already use, and you get a fixed quote
               before any work begins.
             </p>
             <BookingButton />
