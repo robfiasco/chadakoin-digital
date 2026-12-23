@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(serviceJsonLd(service)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd(service)) }} />
       <Navigation />
-      <main className="relative px-6 pt-36 pb-24">
+      <main id="main" className="relative px-6 pt-36 pb-24">
         <article className="max-w-3xl mx-auto">
           <a
             href="/services"
@@ -97,7 +97,13 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </section>
 
-          <div className="mt-10">
+          <section className="mt-12">
+            <h2 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-3">Getting started</h2>
+            <p className="section-copy mb-6">
+              Book a free 30-min chat and tell me what is slowing you down. I&apos;ll recommend what fits, whether
+              that is something built for you or an existing tool I help you set up, and you get a fixed quote
+              before any work begins.
+            </p>
             <BookingButton />
             <p className="text-sm text-studio-muted mt-4">{BOOKING_NOTE}</p>
             <a
@@ -107,7 +113,7 @@ export default async function ServicePage({ params }: Props) {
               Or reach me directly
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
+          </section>
         </article>
       </main>
       <Footer />

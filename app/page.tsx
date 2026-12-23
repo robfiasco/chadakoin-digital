@@ -7,6 +7,7 @@ import ChadakoinNow from '@/components/ChadakoinNow';
 import Portfolio from '@/components/Portfolio';
 import HowIWork from '@/components/HowIWork';
 import FlexiblePayment from '@/components/FlexiblePayment';
+import Partners from '@/components/Partners';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -19,7 +20,7 @@ export default function Home() {
   return (
     <>
       <Navigation />
-      <main className="relative">
+      <main id="main" className="relative">
         <Hero />
         <Offers />
         <CarePlan />
@@ -27,6 +28,7 @@ export default function Home() {
         <Portfolio />
         <HowIWork />
         <FlexiblePayment />
+        <Partners />
         <About />
         <Contact hasPhone={Boolean(process.env.CONTACT_PHONE)} />
       </main>

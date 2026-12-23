@@ -9,8 +9,11 @@ export type Service = {
   description: string;
   h1: string;
   cardTitle: string;
+  // Link text on the homepage service cards.
+  linkLabel: string;
   // Service JSON-LD name/serviceType when it should differ from the H1 and card title.
   schemaName?: string;
+  // Card text on the homepage and /services: a recognizable problem, then what it becomes.
   summary: string;
   startingPrice: number;
   price: string;
@@ -38,7 +41,7 @@ const TOOL_CARE_FAQ: FaqItem = {
   a: 'Only if you want the care plan, which starts at $50 a month depending on what the tool does.',
 };
 
-// Prices and timelines must match the offer cards in components/Offers.tsx.
+// Single source for the homepage cards (components/Offers.tsx), the /services hub and each service page.
 export const SERVICES: Service[] = [
   {
     slug: 'websites',
@@ -48,7 +51,9 @@ export const SERVICES: Service[] = [
     h1: 'Website design for Jamestown, NY businesses',
     cardTitle: 'Business website',
     schemaName: 'Website Design',
-    summary: "A fast, simple site with your menu, hours and prices in one place, and an 'Updated' date people can trust.",
+    linkLabel: 'More about websites',
+    summary:
+      "Your menu is a photo from two years ago, or your hours only live on Facebook. A fast, simple site puts your menu, hours and prices in one place, with an 'Updated' date people can trust.",
     startingPrice: 500,
     price: 'Starting at $500.',
     timeline: 'Usually under a week once I have your info.',
@@ -70,6 +75,12 @@ export const SERVICES: Service[] = [
         heading: 'How it works',
         paragraphs: [
           'The process is short. We talk for half an hour about what you need, you send me your details and any photos you want to use, and I build it. Sites are usually live in under a week once I have your info.',
+        ],
+      },
+      {
+        heading: 'What you could gain',
+        paragraphs: [
+          "Customers can find your menu, hours and prices without calling, messaging you or logging into Facebook, and they can trust what they see because it stays current. You get a site that works on a phone and shows up properly in search, without ever learning a website builder.",
         ],
       },
       {
@@ -104,7 +115,9 @@ export const SERVICES: Service[] = [
       'Let customers book appointments or place orders online, and see it all in one place. Starting at $1,000, usually 1 to 2 weeks. Jamestown, NY.',
     h1: 'Online booking and ordering setup',
     cardTitle: 'Booking or ordering setup',
-    summary: 'Customers book or order online and you see it all in one place.',
+    linkLabel: 'More about booking and ordering',
+    summary:
+      "Appointments come in by text and orders are scattered across calls and messages. Customers book or order online, and you see it all in one place.",
     startingPrice: 1000,
     price: 'Starting at $1,000.',
     timeline: 'Usually 1 to 2 weeks.',
@@ -126,6 +139,12 @@ export const SERVICES: Service[] = [
         heading: "Who it's for",
         paragraphs: [
           'This works for salons, repair shops, studios, food businesses, rental gear, classes and anyone else who takes appointments or orders. If an off-the-shelf tool already fits you, I will tell you and help you set it up. If it does not, I build something that does.',
+        ],
+      },
+      {
+        heading: 'What you could gain',
+        paragraphs: [
+          "Customers can book or order whenever it suits them, even when you are closed. Reminders mean fewer people forget, and you spend less of your evening sorting messages because every booking and order is already in one place.",
         ],
       },
       {
@@ -157,7 +176,9 @@ export const SERVICES: Service[] = [
       'Turn the spreadsheets you run your business on into one dashboard that updates itself. Starting at $400, usually about a week. Jamestown, NY.',
     h1: 'Spreadsheet to dashboard',
     cardTitle: 'Spreadsheet to dashboard',
-    summary: 'Your numbers, reports and inventory in one place that updates itself.',
+    linkLabel: 'More about dashboards',
+    summary:
+      "Inventory lives in a spreadsheet and someone rebuilds the same report by hand every week. Your numbers, reports and inventory in one place that updates itself.",
     startingPrice: 400,
     price: 'Starting at $400.',
     timeline: 'Usually about a week.',
@@ -179,6 +200,12 @@ export const SERVICES: Service[] = [
         heading: "Who it's for",
         paragraphs: [
           'This is a good fit if you find yourself asking how this week compared to last week, what is running low, or which products are actually selling, and getting that answer takes more than a few seconds.',
+        ],
+      },
+      {
+        heading: 'What you could gain',
+        paragraphs: [
+          "Answers in seconds instead of a report someone rebuilds by hand every Monday. One set of numbers everyone can trust, on your phone or computer, without changing how your team enters data.",
         ],
       },
       {
@@ -210,7 +237,9 @@ export const SERVICES: Service[] = [
       'Hand off the workflow that wastes your time every day. Automation starts at $300; larger custom tools are quoted after a free 30-min chat.',
     h1: 'Automation and custom tools',
     cardTitle: 'Automation or custom tool',
-    summary: 'One workflow that wastes your time every day, handled for you.',
+    linkLabel: 'More about automation',
+    summary:
+      "Copying orders into a spreadsheet or sending the same reminder every day. One workflow that wastes your time, handled for you, plus integrations and custom internal tools.",
     startingPrice: 300,
     price: 'Starting at $300.',
     timeline: 'Larger custom tools are quoted after a free 30-min chat.',
@@ -232,6 +261,12 @@ export const SERVICES: Service[] = [
         heading: 'Custom tools',
         paragraphs: [
           'Sometimes the right answer is bigger than one automation: a small custom tool built around how your business works. Those are quoted after a free 30-min chat, so you know the scope and the price before anything starts.',
+        ],
+      },
+      {
+        heading: 'What you could gain',
+        paragraphs: [
+          "Time back every day, fewer copy-and-paste mistakes, and a heads up only when something actually needs you. The tools you already use keep working, just connected.",
         ],
       },
       {

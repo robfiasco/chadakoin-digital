@@ -1,21 +1,24 @@
-'use client';
-
 export default function Portfolio() {
   const projects = [
     {
       title: 'CDIR',
       badge: null,
+      purpose:
+        'Jamestown-area music and the Live On Tape Delay archive deserved somewhere anyone could tune in, any time.',
+      shows: 'Live streaming, real-time data, embeddable players',
       description: [
         'Built and operate a 24/7 internet radio station that archives Jamestown-area music and keeps the latest Live On Tape Delay episodes in rotation.',
         'Under the hood: an Icecast stream in two bitrates with automatic fallback, live now-playing and up-next data from a public JSON feed, a live listener count, lock-screen and car controls, and an embeddable player already running on liveontapedelay.com.',
       ],
       image: { src: '/cdir-preview.webp', alt: 'CDIR radio player', width: 800, height: 477 },
-      link: 'https://radio.chadakoindigital.com/cdir.html',
+      link: 'https://radio.chadakoindigital.com/',
       linkLabel: 'Open Project',
     },
     {
       title: 'Live On Tape Delay',
       badge: null,
+      purpose: 'More than 600 episodes needed a home where listeners could actually find what they were looking for.',
+      shows: 'Search, member sign-in, members-only content, games and leaderboards',
       description: [
         "Designed and shipped the full site for Jamestown's longest-running podcast, with all 600+ episodes in one place.",
         'Under the hood: search across episodes and timestamped transcripts, Discord and Patreon sign-in, a members-only video channel with a live guide, daily games with leaderboards, and a live radio player.',
@@ -27,6 +30,8 @@ export default function Portfolio() {
     {
       title: 'Jamestown Tarp Skunks Fan Guide',
       badge: null,
+      purpose: 'Fans needed the schedule, promotions and team history in one easy place.',
+      shows: 'Schedules and archives, original graphics',
       description: [
         'An independent fan guide for the Tarp Skunks: schedule, archive, promotions and team history. The team linked to it from their site and used the ticket stubs I designed on their game broadcast.',
       ],
@@ -46,7 +51,11 @@ export default function Portfolio() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-14">
           <div className="accent-line mb-6" />
-          <h2 className="section-title">Other projects</h2>
+          <h2 className="section-title mb-6">Other projects</h2>
+          <p className="section-copy max-w-3xl">
+            These are independently developed products that demonstrate my capabilities and commitment to the
+            Jamestown community.
+          </p>
         </div>
 
         {/* Deliberately quieter than the Chadakoin Now feature: no glass, no glow, smaller titles */}
@@ -63,11 +72,16 @@ export default function Portfolio() {
                 </span>
               )}
               <div className="space-y-3 mb-5">
+                <p className="text-studio-text leading-relaxed">{project.purpose}</p>
                 {project.description.map((paragraph) => (
                   <p key={paragraph} className="text-studio-muted leading-relaxed">
                     {paragraph}
                   </p>
                 ))}
+                <p className="text-sm text-studio-muted">
+                  <span className="text-accent-teal font-mono uppercase tracking-wider text-xs">Shows </span>
+                  {project.shows}
+                </p>
               </div>
               {/* Pinned to the bottom so images and links line up across cards of different text lengths */}
               <div className="mt-auto">

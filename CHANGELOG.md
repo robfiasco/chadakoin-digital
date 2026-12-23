@@ -1,3 +1,19 @@
+# Website Refinement - December 23, 2026
+
+Evolution of the existing site, not a redesign. Prices and care plan terms unchanged.
+
+- **Hero**: H1 kept ("Custom software for Jamestown businesses."). Supporting line now covers apps, integrations and custom tools, and mentions Chautauqua County.
+- **Services**: homepage cards lead with a recognizable problem and now read from `lib/services.ts` (no more duplicate copy in `Offers.tsx`). Each service page gained "What you could gain" and "Getting started" sections. Added a line that Rob will help set up an existing tool when custom isn't needed.
+- **Chadakoin Now**: added community purpose, an "independent project, not an official city app" note, and a "What it shows I can build" list. Screenshot scroller is keyboard-focusable.
+- **Other projects**: purpose line and "Shows" line per project; clear note that these are Rob's own projects, not commissioned client work.
+- **How I work**: six-step process, direct-with-Rob paragraph, AI-assisted tools paragraph, and a "What you can count on" list limited to practices already in place.
+- **Care plan**: states up front that it's optional.
+- **Partners**: new small section for designers, marketers, agencies and freelancers (`components/Partners.tsx`).
+- **About Rob**: professional background, Jamestown story, and links to Live On Tape Delay, CDIR and Chadakoin Now. No dates, titles or metrics.
+- **Pre-push review**: Chadakoin Now lists its built advertising and sponsorship placements. Portfolio intro reworded to "independently developed products". About covers operational risk and fraud controls and data reconciliation, plus "I understand how businesses operate, not just how software is built." Mobile footer stacks cleanly with 44px link targets. README and NOTES rewritten to match the current code, and the plain-text email removed from the README.
+- **Pre-launch**: new portfolio intro. CDIR links and `sameAs` now point to `https://radio.chadakoindigital.com/`. Removed the obsolete January 2026 docs and `deploy-to-vps.sh` (useful notes moved into the README). Added `docs/CLIENT-POLICIES.md` as an internal draft, not published on the site.
+- **Technical**: skip-to-content link, `id="main"` on every page, Services link in the footer, broader homepage meta description, Twitter card on /privacy.
+
 # Website Improvements - January 8, 2026
 
 ## Changes Made

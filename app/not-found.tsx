@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <>
       <Navigation />
-      <main className="relative px-6 pt-36 pb-24 min-h-[70vh] flex items-center">
+      <main id="main" className="relative px-6 pt-36 pb-24 min-h-[70vh] flex items-center">
         <div className="max-w-3xl mx-auto w-full">
           <p className="text-accent-teal font-mono text-sm uppercase tracking-[0.22em] mb-6">404</p>
           <div className="accent-line mb-6" />

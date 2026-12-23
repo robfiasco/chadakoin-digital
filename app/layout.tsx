@@ -9,7 +9,7 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['400', '500', '600', '700',
 
 const title = 'Chadakoin Digital | Custom software for Jamestown businesses';
 const description =
-  'Custom software for Jamestown, NY businesses: websites, booking and ordering tools, dashboards and automation from a one-person local studio.';
+  'Custom software for Jamestown, NY and Chautauqua County businesses: websites, apps, booking and ordering, dashboards and automation from a one-person local studio.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,6 +42,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`scroll-smooth ${outfit.variable}`}>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-studio-text focus:text-black"
+        >
+          Skip to content
+        </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(businessJsonLd) }} />
         {children}
       </body>

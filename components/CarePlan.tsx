@@ -29,8 +29,8 @@ export default function CarePlan() {
         <div className="accent-line mb-6" />
         <h2 className="section-title mb-6">Keep it running</h2>
         <p className="section-copy max-w-3xl mb-8">
-          Websites need a home and someone to look after them. I&apos;ll handle the domain, hosting, and small
-          updates so you never have to think about it.
+          The care plan is optional. Websites need a home and someone to look after them, so if you&apos;d
+          rather not think about it, I&apos;ll handle the domain, hosting and small updates for you.
         </p>
 
         <ul className="space-y-3 mb-12 max-w-3xl">

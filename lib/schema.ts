@@ -35,7 +35,7 @@ export const businessJsonLd = {
     'https://apps.apple.com/us/app/chadakoin-now/id6783802593',
     'https://liveontapedelay.com/',
     'https://now.chadakoindigital.com',
-    'https://radio.chadakoindigital.com/cdir.html',
+    'https://radio.chadakoindigital.com/',
   ],
   potentialAction: {
     '@type': 'ReserveAction',

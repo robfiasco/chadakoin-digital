@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Chadakoin Digital' }],
   },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
 };
 
 const sections = [
@@ -48,7 +49,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Navigation />
-      <main className="relative px-6 pt-36 pb-24">
+      <main id="main" className="relative px-6 pt-36 pb-24">
         <article className="max-w-3xl mx-auto">
           <div className="accent-line mb-6" />
           <h1 className="section-title mb-4">Privacy</h1>

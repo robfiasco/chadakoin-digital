@@ -30,7 +30,7 @@ export default function ServicesPage() {
   return (
     <>
       <Navigation />
-      <main className="relative px-6 pt-36 pb-24">
+      <main id="main" className="relative px-6 pt-36 pb-24">
         <div className="max-w-6xl mx-auto">
           <div className="accent-line mb-6" />
           <h1 className="section-title mb-6">Services for Jamestown businesses</h1>

@@ -1,295 +1,85 @@
 # Chadakoin Digital Website
 
-Modern, dark-themed Next.js website for Chadakoin Digital - a web/app development business serving Jamestown, NY and Chautauqua County.
+Source for [chadakoindigital.com](https://chadakoindigital.com), the site for Chadakoin Digital: a one-person software studio in Jamestown, NY building websites, apps, booking and ordering, dashboards, automation and custom tools for local businesses.
 
-## 🎨 Design Philosophy
+Content and editing notes live in [NOTES.md](NOTES.md). Change history is in [CHANGELOG.md](CHANGELOG.md). Draft client policies are in [docs/CLIENT-POLICIES.md](docs/CLIENT-POLICIES.md).
 
-**Dark, modern aesthetic** matching the CDIR (Chadakoin Digital Internet Radio) project with:
-- Navy/dark blue gradient backgrounds
-- Electric blue, cyan, and purple accent colors
-- Smooth animations and transitions
-- Glass morphism effects
-- Custom gradient text and borders
+## Stack
 
-**Direct, honest messaging** that:
-- Calls out real problems local businesses face
-- Positions as the local developer who understands Jamestown
-- Shows real working projects as proof of capability
-- Emphasizes human connection over corporate BS
+- **Next.js 16** (App Router) with **React 19** and **TypeScript**
+- **Tailwind CSS 3** with a small set of shared classes in `app/globals.css` (`glass`, `section-title`, `section-copy`, `accent-line`)
+- **Outfit** font, self-hosted at build time through `next/font`
+- `output: 'standalone'` in `next.config.mjs`
+- No database, CMS, analytics or tracking
 
-## 🚀 Tech Stack
+## Pages
 
-- **Framework**: Next.js 14 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS with custom design system
-- **Fonts**: Outfit (display/body) and IBM Plex Mono (code)
-- **Deployment**: VPS-ready with standalone output
+| Route | Source | Notes |
+|---|---|---|
+| `/` | `app/page.tsx` | Homepage, built from the section components below |
+| `/services` | `app/services/page.tsx` | Hub page listing the four services |
+| `/services/[slug]` | `app/services/[slug]/page.tsx` | `websites`, `booking-and-ordering`, `dashboards`, `automation`. Any other slug is a 404 |
+| `/privacy` | `app/privacy/page.tsx` | Privacy page |
+| `/api/phone` | `app/api/phone/route.ts` | Returns the phone number for the "Text me" button. Reads `CONTACT_PHONE` per request |
+| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | The sitemap lists every page above. Don't change robots without Rob's approval |
 
-## 📁 Project Structure
+Homepage sections, in order (`components/`): `Navigation`, `Hero`, `Offers`, `CarePlan`, `ChadakoinNow`, `Portfolio`, `HowIWork`, `FlexiblePayment`, `Partners`, `About`, `Contact`, `Footer`. `BookingButton` is the shared "Book a free 30-min chat" button.
+
+## Data and structure
 
 ```
-chadakoin-digital/
-├── app/
-│   ├── layout.tsx        # Root layout with metadata
-│   ├── page.tsx          # Main page combining all sections
-│   └── globals.css       # Global styles with custom animations
-├── components/
-│   ├── Navigation.tsx    # Sticky nav with smooth scroll
-│   ├── Hero.tsx          # Hero section with CDIR embed
-│   ├── TheProblem.tsx    # Pain points section
-│   ├── Portfolio.tsx     # Project showcase
-│   ├── Services.tsx      # Services framed as solutions
-│   ├── WhyLocal.tsx      # Local presence emphasis
-│   ├── Contact.tsx       # Contact form and info
-│   └── Footer.tsx        # Footer with links
-├── public/               # Static assets
-├── package.json
-├── tailwind.config.ts
-├── tsconfig.json
-└── next.config.mjs
+lib/
+├── services.ts   # Single source for every service: names, prices, timelines, card text,
+│                 # service-page sections, FAQs. Used by the homepage cards, /services and /services/[slug]
+├── schema.ts     # JSON-LD: ProfessionalService (site-wide), Service and FAQPage (service pages)
+└── contact.ts    # Booking URL and labels, and the email stored in pieces for click-to-reveal
 ```
 
-## 🛠️ Local Development
+- **Prices** live only in `lib/services.ts` (the service cards and pages) and `components/CarePlan.tsx` (care plan). A few prices also appear in prose: the `Offers` footnote, the `/services` hub, `HowIWork` and the service FAQs. Search for `$` before changing one.
+- **FAQ structured data** is generated from the same strings the page renders, so the visible FAQ and the JSON-LD can't drift apart.
+- **Business structured data** (`businessJsonLd`) gives town and state only. No street address, phone or email.
 
-### Prerequisites
+## Contact privacy
 
-- Node.js 18+ and npm
+The phone number and email must never appear in the served HTML as plain text, in `mailto:` or `tel:` links, or in JSON-LD.
 
-### Installation
+- **Email:** stored as `[name, domain]` in `lib/contact.ts` and assembled in the browser only after someone clicks "Email me".
+- **Phone:** set as `CONTACT_PHONE` in the server's `.env.local` (not in the repo). It's fetched from `/api/phone` only after someone clicks "Text me". If the variable isn't set, the button is hidden.
+
+## Environment variables
+
+| Name | Where | Purpose |
+|---|---|---|
+| `CONTACT_PHONE` | `.env.local` on the server and locally | 10-digit phone number for the "Text me" button. Server-only |
+
+## Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
+npm run dev          # http://localhost:3000
+npx tsc --noEmit     # typecheck
+npm run build        # production build
+npm start            # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the site.
+There is no lint script or test suite. Before committing, run the typecheck and the build, then check the pages at phone width (320 to 375px) and desktop width.
 
-## 🌐 Production Build
+## Deployment
+
+Production runs on a VPS behind Cloudflare, not Vercel. The app is a git checkout run by pm2 as `chadakoin-digital`. To deploy, push to `main`, then on the server:
 
 ```bash
-# Create production build
-npm run build
-
-# Test production build locally
-npm start
+git pull origin main && npm install && npm run build && pm2 restart chadakoin-digital
 ```
 
-## 🚢 VPS Deployment
+Building in place causes a brief 502 while it runs.
 
-This site is configured for deployment to a VPS with Nginx.
+`www.chadakoindigital.com` is 301-redirected to the apex domain in `next.config.mjs`. Security headers are set there too.
 
-### Build for Production
+The VPS also runs CDIR. nginx routes each domain to its own app; this site listens on port 3000. To debug, check `pm2 logs chadakoin-digital` and `/var/log/nginx/error.log`.
 
-```bash
-npm run build
-```
+The January 2026 deployment guides, the Formspree setup doc and the `deploy-to-vps.sh` rsync script were removed in December 2026 because they no longer matched how the site is built or deployed. They're still in git history if needed.
 
-This creates a standalone build in `.next/standalone/` that includes all necessary files.
+## License
 
-### VPS Setup
-
-1. **Transfer Files to VPS**:
-```bash
-# From your local machine
-scp -r .next/standalone/* user@your-vps:/var/www/chadakoin-digital/
-scp -r .next/static .next/standalone/.next/
-scp -r public .next/standalone/
-```
-
-2. **Install Node.js on VPS** (if not already installed):
-```bash
-# On VPS
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-
-3. **Install PM2** (process manager):
-```bash
-sudo npm install -g pm2
-```
-
-4. **Start the Application**:
-```bash
-# Navigate to your app directory
-cd /var/www/chadakoin-digital
-
-# Start with PM2
-pm2 start server.js --name chadakoin-digital
-
-# Save PM2 configuration
-pm2 save
-
-# Setup PM2 to start on boot
-pm2 startup
-```
-
-### Nginx Configuration
-
-Create a new Nginx configuration file:
-
-```bash
-sudo nano /etc/nginx/sites-available/chadakoin-digital
-```
-
-Add this configuration:
-
-```nginx
-server {
-    listen 80;
-    server_name chadakoindigital.com www.chadakoindigital.com;
-
-    location / {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_cache_bypass $http_upgrade;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Enable the site:
-
-```bash
-sudo ln -s /etc/nginx/sites-available/chadakoin-digital /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-### SSL Certificate with Let's Encrypt
-
-```bash
-sudo apt-get install certbot python3-certbot-nginx
-sudo certbot --nginx -d chadakoindigital.com -d www.chadakoindigital.com
-```
-
-### Deployment Workflow
-
-For updates:
-
-```bash
-# Build locally
-npm run build
-
-# Transfer to VPS
-scp -r .next/standalone/* user@your-vps:/var/www/chadakoin-digital/
-
-# Restart on VPS
-pm2 restart chadakoin-digital
-```
-
-## 🎯 Features
-
-### Sections
-
-1. **Hero** - Punchy headline with embedded CDIR player
-2. **The Problem** - 6 real pain points local businesses face
-3. **Portfolio** - 4 real projects with tech stacks and links
-4. **Services** - 6 services framed as solutions
-5. **Why Local** - Emphasis on Jamestown presence and direct communication
-6. **Contact** - Form and direct contact information
-7. **Footer** - Links and project references
-
-### Design Elements
-
-- Smooth scroll navigation
-- Animated gradient text
-- Glass morphism cards
-- Hover effects with scale transforms
-- Grain texture overlay
-- Custom scrollbar
-- Responsive mobile-first design
-
-## 📝 Customization
-
-### Colors
-
-Edit `tailwind.config.ts` to adjust the color palette:
-
-```typescript
-colors: {
-  navy: { /* dark backgrounds */ },
-  electric: { /* accent colors */ },
-}
-```
-
-### Content
-
-- **Hero headline**: Edit `components/Hero.tsx`
-- **Problems**: Modify the `problems` array in `components/TheProblem.tsx`
-- **Portfolio**: Update `projects` array in `components/Portfolio.tsx`
-- **Services**: Edit `services` array in `components/Services.tsx`
-- **Contact info**: Update `components/Contact.tsx`
-
-### Contact Form
-
-The contact form currently shows a success message without sending. To connect to a backend:
-
-1. Add form submission logic in `components/Contact.tsx`
-2. Options include:
-   - Formspree
-   - EmailJS
-   - Custom API endpoint
-   - Netlify Forms (if using Netlify)
-
-## 🔧 Environment Variables
-
-Create `.env.local` for any API keys or configuration:
-
-```bash
-# Example
-NEXT_PUBLIC_FORM_ENDPOINT=your_form_endpoint
-```
-
-## 📱 Mobile Optimization
-
-- Mobile-first responsive design
-- Touch-friendly navigation
-- Optimized images and animations
-- Fast page loads
-
-## 🎨 Typography
-
-- **Display/Body**: Outfit (Google Fonts)
-- **Monospace**: IBM Plex Mono (Google Fonts)
-
-## 🐛 Troubleshooting
-
-### Build Issues
-
-If you encounter build errors:
-```bash
-rm -rf .next node_modules
-npm install
-npm run build
-```
-
-### Port Already in Use
-
-If port 3000 is taken:
-```bash
-PORT=3001 npm run dev
-```
-
-## 📄 License
-
-© 2026 Chadakoin Digital. All rights reserved.
-
-## 🤝 Contact
-
-Rob Fiasco
-- Email: rob@robfiasco.dev
-- Location: Jamestown, NY
-- Projects: [LOTDQQ](https://lotdqq.com)
-
----
-
-**Built with Next.js, TypeScript, and Tailwind CSS**  
-*Jamestown-based • AI-powered • Human built*
+© Chadakoin Digital. All rights reserved.

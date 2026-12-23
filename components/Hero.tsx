@@ -17,9 +17,10 @@ export default function Hero() {
             Custom software for Jamestown businesses.
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl text-studio-muted max-w-3xl leading-relaxed mb-10">
-            I&apos;m Rob Fiasco, one person in Jamestown, NY, who builds the tools your business is missing:
-            websites, booking and ordering, dashboards and automation. You work directly with me from start
-            to finish, which keeps projects fast and affordable.
+            I&apos;m Rob Fiasco, and I build practical technology that helps Jamestown and Chautauqua County
+            businesses run better: websites, web and mobile apps, booking and ordering, dashboards,
+            automation and custom tools. You work directly with me from start to finish, which keeps projects
+            fast and affordable.
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
             <BookingButton />
