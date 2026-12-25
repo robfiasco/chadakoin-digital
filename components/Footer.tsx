@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="px-6 pb-12 pt-8">
       {/* Stacks on phones (year, tagline, links) and sits on one row from md up */}
-      <div className="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+      <div className="max-w-7xl mx-auto border-t border-studio-line pt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
         <p className="text-studio-muted text-sm">© {currentYear} Chadakoin Digital</p>
         <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6">
           <p className="text-studio-muted text-sm">Custom Software · Jamestown, NY</p>

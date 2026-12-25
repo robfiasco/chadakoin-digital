@@ -29,8 +29,12 @@ export default function Home() {
         <GoldenSpikeGoods />
         <Portfolio />
         <HowIWork />
-        <FlexiblePayment />
-        <Partners />
+        <div className="band-alt px-6 py-16 md:py-20">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-5 md:gap-6">
+            <FlexiblePayment />
+            <Partners />
+          </div>
+        </div>
         <About />
         <Contact hasPhone={Boolean(process.env.CONTACT_PHONE)} />
       </main>

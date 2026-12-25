@@ -26,7 +26,11 @@ export default function Navigation() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'backdrop-blur-md bg-black/65 border-b border-white/10' : 'bg-transparent'
+        mobileMenuOpen
+          ? 'bg-studio-bg border-b border-studio-line'
+          : scrolled
+            ? 'backdrop-blur-md bg-studio-bg/90 border-b border-studio-line'
+            : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4">
@@ -36,17 +40,17 @@ export default function Navigation() {
             <img src="/cd-logo.svg" alt="" width={36} height={36} className="w-9 h-9" />
             <div>
               <p className="text-studio-text font-display font-bold leading-none">Chadakoin Digital</p>
-              <p className="text-studio-muted text-xs font-mono">Custom Software · Jamestown, NY</p>
+              <p className="text-studio-muted text-xs font-mono mt-1">Custom Software · Jamestown, NY</p>
             </div>
           </a>
 
           <div className="hidden xl:flex items-center gap-7">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="py-2.5 text-studio-muted hover:text-studio-text transition-colors">
+              <a key={link.href} href={link.href} className="py-2.5 text-[0.9375rem] text-studio-muted hover:text-studio-text transition-colors">
                 {link.label}
               </a>
             ))}
-            <BookingButton className="!px-5 !py-2 text-sm" />
+            <BookingButton className="!min-h-[40px] !px-5 !py-2 text-sm" />
           </div>
 
           <button
@@ -67,7 +71,11 @@ export default function Navigation() {
         </div>
 
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="xl:hidden mt-4 p-4 rounded-xl glass space-y-1">
+          <div
+            id="mobile-menu"
+            // Solid surface (no translucency) on its own layer so the hero never shows through the links
+            className="xl:hidden relative z-10 mt-4 p-4 rounded-card border border-studio-line-strong bg-studio-card shadow-card space-y-1"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}

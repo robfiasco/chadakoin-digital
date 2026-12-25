@@ -1,3 +1,16 @@
+# UI/UX Refinement - December 23, 2026
+
+Visual refinement. No price, policy, URL, metadata or structured-data changes. Copy is unchanged apart from layout labels (service group labels, step labels, Chadakoin Now column headings, the About background panel, a mobile swipe hint), the Golden Spike Goods heading split into heading plus eyebrow, and yearly website care shown as "$300 a year" with the same terms.
+
+- **Tokens**: charcoal and navy surfaces replace near-black; higher-contrast muted text and link colors (all AA, at least 5.6:1); shared component classes in `globals.css`. Glass panels, glows and the background gradient removed.
+- **Hero**: tagline promoted to a subhead under the H1, lighter photo, shorter photo band on phones, solid primary button.
+- **Services**: shared `ServiceCards` grid with the two custom-system services in a larger row and four supporting services below (homepage and `/services`).
+- **Care plans**: monthly and yearly website care side by side, inclusions in their own column, custom-system support set apart.
+- **Projects**: Chadakoin Now screenshots at full content width and swipeable on phones; Golden Spike Goods before/after and a framed screenshot with full-size link; Live On Tape Delay as a full-width feature.
+- **How I work**: connected timeline (rail on phones). **About**: background panel and pull quote. Barter and partners paired in one band.
+- **Service pages**: price summary at the top, FAQ with dividers, Getting started card.
+- **Accessibility**: one global focus outline, reduced-motion support, 44px+ touch targets.
+
 # 2027 Positioning - December 23, 2026
 
 Custom software business that also builds websites. Targeted refinement, not a redesign. All published prices and care plan terms unchanged.

@@ -22,6 +22,18 @@ How to edit the site, and why it's built the way it is. For setup and deployment
 
 **Adding a service:** add an entry to `ALL_SERVICES` in `lib/services.ts` and its slug to `ORDER` (display order: custom systems first, the $500 website offer last). Custom-quote services use `startingPrice: null`, which leaves the price out of the structured data. The homepage card, the `/services` hub, the service page, its structured data and the sitemap entry all come from that entry.
 
+## Design system
+
+Tokens live in `tailwind.config.ts`; shared classes in `app/globals.css` (`@layer components`).
+
+- **Surfaces:** `studio-bg` (page), `studio-alt` (alternate section bands), `studio-card`, `studio-raised`. Homepage sections alternate `section` and `section band-alt`.
+- **Text:** `studio-text`, `studio-muted` (body), `studio-subtle` (captions). Every text color is at least 5.6:1 on every surface. Links use `accent-link`, not `accent-blue`, which fails contrast on cards.
+- **Classes:** `section`, `band-alt`, `eyebrow`, `section-title`, `section-copy`, `card-title`, `caption`, `card`, `card-quiet`, `card-interactive`, `btn-primary`, `btn-secondary`, `text-link`, `bullet`, `shot` (screenshot frame).
+- **One primary button:** `BookingButton` is the only solid-blue button. Everything else is `btn-secondary` or `text-link`.
+- **Restraint:** no glass, glows or gradients. `.glass` and `.soft-glow` still exist only as aliases for the plain card.
+- **Focus and motion:** one global `:focus-visible` outline; `prefers-reduced-motion` turns off smooth scrolling and transitions.
+- **Service grid:** `components/ServiceCards.tsx` renders the homepage and `/services` grids. `PRIMARY_SLUGS` in `lib/services.ts` decides which services get the large cards.
+
 ## Voice and content rules
 
 - First person singular ("I", not "we"). Plain English, confident but approachable.

@@ -50,66 +50,95 @@ export default function Portfolio() {
     },
   ];
 
+  type Project = (typeof projects)[number];
+  const featured = projects.find((project) => project.id === 'live-on-tape-delay')!;
+  const others = projects.filter((project) => project.id !== featured.id);
+
+  function Shows({ project }: { project: Project }) {
+    return (
+      <p className="caption">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent-teal">Shows </span>
+        {project.shows}
+      </p>
+    );
+  }
+
+  function ProjectLink({ project }: { project: Project }) {
+    return (
+      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">
+        {project.linkLabel}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    );
+  }
+
   return (
-    <section id="projects" className="py-24 px-6">
+    <section id="projects" className="section band-alt">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-14">
+        <div className="max-w-3xl mb-12">
           <div className="accent-line mb-6" />
-          <h2 className="section-title mb-6">Other projects</h2>
-          <p className="section-copy max-w-3xl">
+          <h2 className="section-title mb-5">Other projects</h2>
+          <p className="section-copy">
             These are independently developed products that demonstrate my capabilities and commitment to the
             Jamestown community.
           </p>
         </div>
 
-        {/* Deliberately quieter than the Chadakoin Now feature: no glass, no glow, smaller titles */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              id={project.id}
-              className="flex flex-col p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors"
-            >
-              <h3 className="text-xl font-display font-bold text-studio-text mb-3">{project.title}</h3>
-              {project.badge && (
-                <span className="inline-block mb-4 px-3 py-1 rounded-full border border-accent-teal/40 text-accent-teal text-xs font-mono uppercase tracking-wider">
-                  {project.badge}
-                </span>
-              )}
-              <div className="space-y-3 mb-5">
+        {/* Live On Tape Delay gets a full-width row so the platform and its screenshot have room */}
+        <article id={featured.id} className="card p-6 md:p-9 grid lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-10 items-center">
+          <div>
+            {featured.badge && <p className="eyebrow !text-xs mb-3">{featured.badge}</p>}
+            <h3 className="card-title md:text-[1.75rem] mb-4">{featured.title}</h3>
+            <div className="space-y-4">
+              <p className="text-studio-text leading-relaxed md:text-[1.0625rem]">{featured.purpose}</p>
+              {featured.description.map((paragraph) => (
+                <p key={paragraph} className="text-studio-muted leading-[1.7]">
+                  {paragraph}
+                </p>
+              ))}
+              <Shows project={featured} />
+            </div>
+            <div className="mt-4">
+              <ProjectLink project={featured} />
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={featured.image.src}
+            alt={featured.image.alt}
+            width={featured.image.width}
+            height={featured.image.height}
+            loading="lazy"
+            className="shot w-full h-auto shadow-card"
+          />
+        </article>
+
+        {/* Deliberately quieter than the feature: smaller titles, same frame and link treatment */}
+        <div className="mt-6 grid md:grid-cols-2 gap-6">
+          {others.map((project) => (
+            <article key={project.id} id={project.id} className="card p-6 md:p-7 flex flex-col">
+              <h3 className="text-xl font-display font-semibold tracking-tight text-studio-text mb-3">{project.title}</h3>
+              <div className="space-y-3 mb-6">
                 <p className="text-studio-text leading-relaxed">{project.purpose}</p>
                 {project.description.map((paragraph) => (
-                  <p key={paragraph} className="text-studio-muted leading-relaxed">
+                  <p key={paragraph} className="text-studio-muted leading-[1.7]">
                     {paragraph}
                   </p>
                 ))}
-                <p className="text-sm text-studio-muted">
-                  <span className="text-accent-teal font-mono uppercase tracking-wider text-xs">Shows </span>
-                  {project.shows}
-                </p>
+                <Shows project={project} />
               </div>
               {/* Pinned to the bottom so images and links line up across cards of different text lengths */}
               <div className="mt-auto">
-                {project.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width={project.image.width}
-                    height={project.image.height}
-                    loading="lazy"
-                    className="w-full aspect-[16/9] object-cover object-left-top rounded-xl border border-white/10 mb-5"
-                  />
-                )}
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[44px] text-accent-blue hover:text-accent-teal transition-colors"
-                >
-                  {project.linkLabel}
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  loading="lazy"
+                  className="shot w-full aspect-[16/9] object-cover object-left-top mb-4"
+                />
+                <ProjectLink project={project} />
               </div>
             </article>
           ))}

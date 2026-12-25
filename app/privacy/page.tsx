@@ -53,7 +53,7 @@ export default function PrivacyPage() {
         <article className="max-w-3xl mx-auto">
           <div className="accent-line mb-6" />
           <h1 className="section-title mb-4">Privacy</h1>
-          <p className="text-sm text-studio-muted mb-10">Last updated {lastUpdated}</p>
+          <p className="caption mb-10">Last updated {lastUpdated}</p>
 
           <div className="space-y-8">
             {sections.map((section) => (
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
 
           <a
             href="/#contact"
-            className="inline-flex items-center gap-2 min-h-[44px] mt-10 text-accent-blue hover:text-accent-teal transition-colors"
+            className="text-link mt-10"
           >
             Go to the contact section
             <span aria-hidden="true">&rarr;</span>

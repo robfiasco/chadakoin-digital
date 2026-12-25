@@ -1,4 +1,12 @@
 // Timeline and background as Rob confirmed them (Dec 2026). No titles, employers or numbers beyond these.
+// Facts restated from the copy below, only to make the experience easy to scan. Nothing added.
+const background = [
+  { when: '2007', what: 'Left Jamestown' },
+  { when: '9 years', what: 'Enterprise resource planning software: implementation, workflows, testing' },
+  { when: '5 years', what: 'Fintech: customer experience, payments, operational risk, reporting and financial operations' },
+  { when: '2025', what: 'Returned to Jamestown; Chadakoin Digital began taking shape late that year' },
+];
+
 const projects = [
   { label: 'Live On Tape Delay', href: 'https://liveontapedelay.com/', text: 'the podcast I co-host' },
   { label: 'CDIR', href: 'https://radio.chadakoindigital.com/', text: 'a 24/7 internet radio station for Jamestown-area music' },
@@ -7,13 +15,13 @@ const projects = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6">
+    <section id="about" className="section">
       <div className="max-w-6xl mx-auto">
         <div className="accent-line mb-6" />
-        <h2 className="section-title mb-8">About Rob</h2>
+        <h2 className="section-title mb-10">About Rob</h2>
 
-        <div className="glass rounded-2xl p-8 md:p-14 border border-white/10">
-          <div className="max-w-3xl space-y-5">
+        <div className="grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-14">
+          <div className="max-w-copy space-y-5">
             <p className="section-copy">
               I&apos;m Rob Fiasco, the founder of Chadakoin Digital. I grew up in Jamestown, left in 2007 and
               returned in 2025. During those 18 years, I built a career spanning enterprise software
@@ -25,7 +33,7 @@ export default function About() {
               into technical solutions. I then spent five years in fintech, working across customer experience,
               payments, operational risk, reporting and financial operations.
             </p>
-            <p className="section-copy text-studio-text font-semibold">
+            <p className="border-l-2 border-accent-teal pl-5 py-1 text-lg md:text-xl font-display font-semibold text-studio-text leading-snug">
               I understand how businesses operate, not just how software is built.
             </p>
             <p className="section-copy">
@@ -37,29 +45,41 @@ export default function About() {
             </p>
           </div>
 
-          <div className="max-w-3xl mt-10 pt-8 border-t border-white/10">
-            <p className="text-accent-teal font-mono text-sm uppercase tracking-[0.22em] mb-4">Why Jamestown</p>
-            <p className="section-copy mb-4">
+          <aside className="card p-7 self-start" aria-label="Background at a glance">
+            <h3 className="text-lg font-display font-semibold text-studio-text mb-5">Background</h3>
+            <ol className="space-y-5">
+              {background.map((item) => (
+                <li key={item.when} className="grid grid-cols-[5rem_1fr] gap-4">
+                  <span className="font-mono text-sm text-accent-teal pt-0.5">{item.when}</span>
+                  <span className="text-studio-muted leading-relaxed">{item.what}</span>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        </div>
+
+        <div className="mt-14 pt-10 border-t border-studio-line grid lg:grid-cols-[1fr_1.5fr] gap-6 lg:gap-14">
+          <div>
+            <p className="eyebrow mb-3">Why Jamestown</p>
+            <p className="section-copy">
               Being away gave me a better sense of what works for a business and what doesn&apos;t. Now I build
               for this community, not just for businesses that happen to be in it:
             </p>
-            <ul className="space-y-3">
-              {projects.map((project) => (
-                <li key={project.label} className="flex gap-3 section-copy">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-teal" aria-hidden="true" />
-                  <span>
-                    <a
-                      href={project.href}
-                      {...(project.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="text-studio-text underline decoration-white/30 underline-offset-4 hover:decoration-accent-teal">
-                      {project.label}
-                    </a>
-                    , {project.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
+          <ul className="grid sm:grid-cols-3 gap-4">
+            {projects.map((project) => (
+              <li key={project.label} className="card-quiet p-5">
+                <a
+                  href={project.href}
+                  {...(project.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="inline-flex items-center min-h-[44px] -my-2.5 font-semibold text-studio-text underline decoration-studio-line-strong underline-offset-4 hover:decoration-accent-teal"
+                >
+                  {project.label}
+                </a>
+                <p className="caption mt-1">{project.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

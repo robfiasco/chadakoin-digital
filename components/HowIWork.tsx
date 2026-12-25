@@ -39,41 +39,56 @@ const commitments = [
 
 export default function HowIWork() {
   return (
-    <section id="how-i-work" className="py-24 px-6">
+    <section id="how-i-work" className="section">
       <div className="max-w-6xl mx-auto">
-        <div className="accent-line mb-6" />
-        <h2 className="section-title mb-6">How I work</h2>
-        <p className="section-copy max-w-4xl mb-12">
-          You work with me from the first conversation to launch and after. Nobody passes you between
-          salespeople, project managers and developers, and you always know who to call.
-        </p>
+        <div className="max-w-3xl mb-14">
+          <div className="accent-line mb-6" />
+          <h2 className="section-title mb-5">How I work</h2>
+          <p className="section-copy">
+            You work with me from the first conversation to launch and after. Nobody passes you between
+            salespeople, project managers and developers, and you always know who to reach.
+          </p>
+        </div>
 
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {/* A connected progression: a vertical rail on phones, two rows of three on one line from lg up.
+            The line is each step's border, so there is no gap between steps. */}
+        <ol className="grid lg:grid-cols-3 lg:gap-y-12">
           {steps.map((step, index) => (
-            <li key={step.title} className="p-6 rounded-2xl border border-white/10 bg-white/[0.02]">
-              <p className="text-accent-teal font-mono text-sm mb-2" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
+            <li
+              key={step.title}
+              className="relative border-l border-studio-line-strong pl-7 pb-9 last:pb-0 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-7 lg:pb-0 lg:pr-10"
+            >
+              <span
+                className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-teal ring-4 ring-studio-bg lg:left-0 lg:-top-[5px]"
+                aria-hidden="true"
+              />
+              <p className="caption font-mono mb-1" aria-hidden="true">
+                Step {index + 1}
               </p>
               <h3 className="text-lg font-display font-semibold text-studio-text mb-2">{step.title}</h3>
-              <p className="text-studio-muted leading-relaxed">{step.body}</p>
+              <p className="text-studio-muted leading-[1.7] max-w-sm">{step.body}</p>
             </li>
           ))}
         </ol>
 
-        <p className="section-copy max-w-4xl mb-12">
-          I use modern development tools, including AI-assisted ones where they help. The requirements, the
-          implementation, the testing and the accountability stay with me.
-        </p>
+        <div className="mt-16 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-12">
+          <p className="section-copy border-l-2 border-accent-teal pl-5 self-start">
+            I use modern development tools, including AI-assisted ones where they help. The requirements, the
+            implementation, the testing and the accountability stay with me.
+          </p>
 
-        <h3 className="text-xl md:text-2xl font-display font-bold text-studio-text mb-4">What you can count on</h3>
-        <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3 max-w-5xl">
-          {commitments.map((item) => (
-            <li key={item} className="flex gap-3 section-copy">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-teal" aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
+          <div className="card p-7 md:p-8">
+            <h3 className="card-title mb-5">What you can count on</h3>
+            <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
+              {commitments.map((item) => (
+                <li key={item} className="flex gap-3 text-studio-muted leading-relaxed">
+                  <span className="bullet" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

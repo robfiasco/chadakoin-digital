@@ -5,7 +5,7 @@
 :root {
   --font-display: var(--font-outfit), sans-serif;
   --font-body: var(--font-outfit), sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 * {
@@ -19,59 +19,105 @@ html {
 }
 
 body {
-  background: #0A0A0A;
-  color: #F2F2F2;
+  @apply bg-studio-bg text-studio-text antialiased;
   font-family: var(--font-body);
   overflow-x: hidden;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 28%),
-    radial-gradient(circle at 80% 10%, rgba(124, 58, 237, 0.08), transparent 32%),
-    radial-gradient(circle at 60% 75%, rgba(20, 184, 166, 0.06), transparent 30%);
-  z-index: -1;
-}
-
 ::selection {
-  background-color: rgba(59, 130, 246, 0.32);
-  color: #F2F2F2;
+  background-color: rgba(59, 130, 246, 0.35);
+  color: #f1f4f8;
 }
 
-.glass {
-  background: linear-gradient(180deg, rgba(22, 22, 22, 0.9), rgba(17, 17, 17, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
+/* One focus style everywhere: visible on every surface and never removed. The outline follows each
+   element's own corner radius, so pill buttons keep their shape. */
+:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 3px;
 }
 
-.section-title {
-  @apply text-3xl md:text-5xl font-display font-bold tracking-tight text-studio-text;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
-.section-copy {
-  @apply text-base md:text-lg text-studio-muted leading-relaxed;
-}
+@layer components {
+  /* Section rhythm: every homepage section is a full-width band; alternate bands step up in tone */
+  .section {
+    @apply px-6 py-20 md:py-28;
+  }
+  .band-alt {
+    @apply bg-studio-alt border-y border-studio-line;
+  }
 
-.accent-line {
-  @apply h-px w-20 bg-gradient-to-r from-accent-blue via-accent-purple to-accent-teal opacity-80;
-}
+  .eyebrow {
+    @apply font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-accent-teal;
+  }
+  .section-title {
+    @apply text-[1.875rem] leading-[1.15] md:text-[2.5rem] font-display font-bold tracking-tight text-studio-text;
+  }
+  .section-copy {
+    @apply text-base md:text-[1.0625rem] leading-[1.7] text-studio-muted;
+  }
+  .card-title {
+    @apply text-xl md:text-2xl font-display font-semibold tracking-tight text-studio-text;
+  }
+  .caption {
+    @apply text-sm leading-relaxed text-studio-subtle;
+  }
 
-.soft-glow {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 32px rgba(59, 130, 246, 0.12);
-}
+  /* Solid surfaces with a hairline border: no glass, no glow */
+  .card {
+    @apply rounded-card border border-studio-line bg-studio-card;
+  }
+  .card-quiet {
+    @apply rounded-card border border-studio-line bg-studio-bg/40;
+  }
+  .card-interactive {
+    @apply transition-colors duration-200 hover:border-studio-line-strong hover:bg-studio-raised;
+  }
 
-.card-hover {
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
+  .btn-primary {
+    @apply inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-cta text-white font-semibold text-center shadow-card transition-colors duration-200 hover:bg-cta-hover;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full border border-studio-line-strong text-studio-text font-semibold text-center transition-colors duration-200 hover:border-accent-teal hover:bg-studio-raised;
+  }
+  .text-link {
+    @apply inline-flex items-center gap-2 min-h-[44px] text-accent-link font-medium transition-colors hover:text-accent-teal;
+  }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 246, 0.4);
+  .bullet {
+    @apply mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-teal;
+  }
+
+  .accent-line {
+    @apply h-0.5 w-12 rounded-full bg-accent-teal;
+  }
+
+  /* Screenshot frame shared by every project image */
+  .shot {
+    @apply rounded-panel border border-studio-line bg-studio-bg;
+  }
+
+  /* Legacy names, kept so nothing unstyled slips through: both now mean the plain card surface */
+  .glass {
+    @apply rounded-card border border-studio-line bg-studio-card;
+  }
+  .soft-glow {
+    @apply shadow-card;
+  }
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-studio-line-strong;
+  }
 }
 
 /* Keeps hero copy clear of the photo on the right 45% (lg+): 55vw minus the container's left offset and a gap */
@@ -81,24 +127,24 @@ body::before {
   }
 }
 
-/* The hero photo fades to transparent (not to a solid color) so it blends with the tinted page
-   background instead of leaving a seam. Vertical fade on the <picture>, horizontal on its wrapper. */
+/* The hero photo fades to transparent (not to a solid color) so it blends with the page background
+   instead of leaving a seam. Vertical fade on the <picture>, horizontal on its wrapper. */
 .hero-photo-fade {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), black 28%, black 48%, transparent 92%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), black 28%, black 48%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), black 22%, black 55%, transparent 96%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), black 22%, black 55%, transparent 96%);
 }
 
 @media (min-width: 1024px) {
-  /* Dark top keeps the transparent nav readable over the sky */
+  /* Lighter than before so the bridge reads clearly; the top stays slightly dimmed for the transparent nav */
   .hero-photo-fade {
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), black 22%, black 75%, transparent);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), black 22%, black 75%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), black 18%, black 78%, transparent);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), black 18%, black 78%, transparent);
   }
 
   .hero-photo-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.08) 10%, rgba(0, 0, 0, 0.3) 20%, rgba(0, 0, 0, 0.7) 30%, black 40%);
-    mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.08) 10%, rgba(0, 0, 0, 0.3) 20%, rgba(0, 0, 0, 0.7) 30%, black 40%);
+    -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.15) 8%, rgba(0, 0, 0, 0.5) 18%, rgba(0, 0, 0, 0.85) 28%, black 36%);
+    mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.15) 8%, rgba(0, 0, 0, 0.5) 18%, rgba(0, 0, 0, 0.85) 28%, black 36%);
   }
 }

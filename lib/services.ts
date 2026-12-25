@@ -72,7 +72,7 @@ const ALL_SERVICES: Service[] = [
     slug: 'custom-software',
     title: 'Custom Business Software in Jamestown, NY | Chadakoin Digital',
     description:
-      'Custom business software for Jamestown and Chautauqua County businesses: one system for intake, inventory, sales, workflows and reporting, built around how you work. Custom quote after a free 30-min chat.',
+      'Custom business software in Jamestown, NY: one system for intake, inventory, sales and reporting, built around how you work. Quoted after a free chat.',
     h1: 'Custom business software',
     cardTitle: 'Custom business software',
     schemaName: 'Custom Business Software Development',
@@ -140,7 +140,7 @@ const ALL_SERVICES: Service[] = [
     slug: 'app-development',
     title: 'Web & Mobile App Development, Jamestown NY | Chadakoin Digital',
     description:
-      'Web and mobile app development in Jamestown, NY: member portals, community apps, interactive platforms and iOS/web experiences for Chautauqua County organizations. Custom quote after a free 30-min chat.',
+      'Web and mobile app development in Jamestown, NY: member portals, community apps and iOS and web experiences for local groups. Quoted after a free chat.',
     h1: 'Web and mobile app development',
     cardTitle: 'Web & mobile applications',
     schemaName: 'Web and Mobile App Development',
@@ -210,7 +210,7 @@ const ALL_SERVICES: Service[] = [
     slug: 'websites',
     title: 'Website Design in Jamestown, NY | Chadakoin Digital',
     description:
-      'Custom website design in Jamestown, NY for local businesses: fast, simple sites with your hours, menu or services, and a map. Starting at $500, usually live in under a week.',
+      'Website design in Jamestown, NY: fast, simple sites with your hours, menu or services for local businesses. Starting at $500, usually live in under a week.',
     h1: 'Website design for Jamestown, NY businesses',
     cardTitle: 'Business websites',
     schemaName: 'Website Design',
@@ -462,6 +462,11 @@ const ALL_SERVICES: Service[] = [
 ];
 
 export const SERVICES: Service[] = ORDER.map((slug) => ALL_SERVICES.find((service) => service.slug === slug)!);
+
+// The two lead offerings get the larger cards on the homepage and /services; the rest are supporting.
+export const PRIMARY_SLUGS = ['custom-software', 'app-development'];
+export const PRIMARY_SERVICES = SERVICES.filter((service) => PRIMARY_SLUGS.includes(service.slug));
+export const SUPPORTING_SERVICES = SERVICES.filter((service) => !PRIMARY_SLUGS.includes(service.slug));
 
 export function getService(slug: string) {
   return SERVICES.find((service) => service.slug === slug);

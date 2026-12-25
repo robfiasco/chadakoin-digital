@@ -6,8 +6,7 @@ import { BOOKING_NOTE, assembleEmail } from '@/lib/contact';
 
 type Revealed = { label: string; href: string } | null;
 
-const secondaryButton =
-  'inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-full border border-white/20 text-studio-text font-semibold hover:border-accent-teal/70 transition-colors';
+const secondaryButton = 'btn-secondary !px-6';
 
 function RevealButton({ label, onReveal }: { label: string; onReveal: () => Revealed | Promise<Revealed> }) {
   const [revealed, setRevealed] = useState<Revealed>(null);
@@ -41,20 +40,20 @@ function RevealButton({ label, onReveal }: { label: string; onReveal: () => Reve
 
 export default function Contact({ hasPhone }: { hasPhone: boolean }) {
   return (
-    <section id="contact" className="py-24 px-6">
+    <section id="contact" className="section band-alt">
       <div className="max-w-4xl mx-auto">
-        <div className="glass rounded-2xl p-8 md:p-14 border border-white/10 soft-glow text-center">
+        <div className="card shadow-card p-8 md:p-14 text-center">
           <div className="accent-line mx-auto mb-6" />
-          <h2 className="section-title mb-6">Let&apos;s build something</h2>
+          <h2 className="section-title mb-5">Let&apos;s build something</h2>
 
           <p className="section-copy max-w-2xl mx-auto mb-10">
             Got a spreadsheet, a process or a problem that eats your time? Tell me about it.
           </p>
 
           <BookingButton />
-          <p className="text-sm text-studio-muted mt-4 mb-10">{BOOKING_NOTE}</p>
+          <p className="caption mt-4 mb-10">{BOOKING_NOTE}</p>
 
-          <p className="text-sm text-studio-muted mb-4">Or reach me directly:</p>
+          <p className="caption mb-4">Or reach me directly:</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <RevealButton
               label="Email me"
@@ -67,7 +66,12 @@ export default function Contact({ hasPhone }: { hasPhone: boolean }) {
               <RevealButton
                 label="Text me"
                 onReveal={async () => {
-                  const res = await fetch('/api/phone', { cache: 'no-store' });
+                  // POST with a custom header: the route rejects plain GETs and cross-site requests
+                  const res = await fetch('/api/phone', {
+                    method: 'POST',
+                    cache: 'no-store',
+                    headers: { 'X-Requested-With': 'chadakoin-reveal' },
+                  });
                   if (!res.ok) throw new Error('Phone unavailable');
                   const phone: { display: string; href: string } = await res.json();
                   return { label: phone.display, href: `sms:${phone.href}` };

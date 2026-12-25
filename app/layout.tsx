@@ -9,7 +9,7 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['400', '500', '600', '700',
 
 const title = 'Chadakoin Digital | Custom software for Jamestown businesses';
 const description =
-  'Custom software for Jamestown, NY and Chautauqua County businesses: business management systems, web and mobile apps, dashboards, automation, booking and ordering, and websites from a one-person local studio.';
+  'Custom software for Jamestown, NY businesses: business systems, web and mobile apps, dashboards, automation and websites from a one-person local studio.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
