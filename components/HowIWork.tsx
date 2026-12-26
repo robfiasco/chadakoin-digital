@@ -4,8 +4,8 @@ const steps = [
     body: 'We talk for 30 minutes on Google Meet or over coffee in Jamestown. You tell me what is slowing you down.',
   },
   {
-    title: 'Recommend the right solution',
-    body: 'Sometimes that is something custom. Sometimes a product you can already use fits, or a third-party tool is worth connecting. I will tell you which, and why.',
+    title: 'Design the custom solution',
+    body: "Whether you're replacing spreadsheets, stitching together disconnected tools, or starting from scratch, I put together a straightforward plan built around your workflow.",
   },
   {
     title: 'Agree on scope and a fixed price',
