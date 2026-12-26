@@ -97,8 +97,8 @@ export default function About() {
           <div>
             <p className="eyebrow mb-3">Why Jamestown</p>
             <p className="section-copy">
-              Being away gave me a better sense of what works for a business and what doesn&apos;t. Now I build
-              for this community, not just for businesses that happen to be in it:
+              I grew up in Jamestown and live here now, so I want local businesses to have the same quality tools
+              bigger markets take for granted. Outside of client work, I build for the community too:
             </p>
           </div>
           <ul className="grid sm:grid-cols-3 gap-4">
