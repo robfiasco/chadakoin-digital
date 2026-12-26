@@ -7,6 +7,23 @@ const background = [
   { when: '2025', what: 'Returned to Jamestown; Chadakoin Digital began taking shape late that year' },
 ];
 
+// Rob's own list (Dec 2026). Kept generic on purpose: no employers or industries named.
+const experience = [
+  { label: 'Quote-to-cash systems', text: 'quoting, job and labor billing, expenses, and invoicing' },
+  { label: 'Inventory & asset tracking', text: 'multi-location stock, parts, and depreciation' },
+  { label: 'Custom reporting & configurations', text: 'tailored reports and per-client software options' },
+  {
+    label: 'Treasury, payments & controls',
+    text: 'high-value bank transfers, multi-party approval workflows, reconciliation, and regulatory compliance',
+  },
+  { label: 'Software testing & QA management', text: 'end-to-end release testing, test scripts, and leading a QA team' },
+  { label: 'Product design & problem-solving', text: 'improving workflows and translating business needs for developers' },
+  {
+    label: 'Training & ongoing support',
+    text: 'documentation, on-site walkthroughs, demo videos, and primary client support',
+  },
+];
+
 const projects = [
   { label: 'Live On Tape Delay', href: 'https://liveontapedelay.com/', text: 'the podcast I co-host' },
   { label: 'CDIR', href: 'https://radio.chadakoindigital.com/', text: 'a 24/7 internet radio station for Jamestown-area music' },
@@ -36,6 +53,24 @@ export default function About() {
             <p className="border-l-2 border-accent-teal pl-5 py-1 text-lg md:text-xl font-display font-semibold text-studio-text leading-snug">
               I understand how businesses operate, not just how software is built.
             </p>
+            <div className="card-quiet p-6">
+              <h3 className="text-lg font-display font-semibold text-studio-text mb-2">Full-system experience</h3>
+              <p className="text-studio-muted leading-relaxed mb-4">
+                I&apos;ve worked across every stage of a business system—design, testing, rollout, training,
+                financial controls, and support—so I understand how the whole thing fits together when I build
+                yours.
+              </p>
+              <ul className="space-y-2.5">
+                {experience.map((item) => (
+                  <li key={item.label} className="flex gap-3 text-[0.9375rem] leading-relaxed text-studio-muted">
+                    <span className="bullet" aria-hidden="true" />
+                    <span>
+                      <span className="font-semibold text-studio-text">{item.label}</span> — {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <p className="section-copy">
               Chadakoin Digital began taking shape in late 2025 while I was still working full time, starting
               with CDIR internet radio and evolving into Chadakoin Now and other independent products. What
